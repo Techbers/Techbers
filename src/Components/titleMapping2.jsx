@@ -1,0 +1,22 @@
+export const titleMapping2 = {
+  "/mobile-app-development-service":
+    "At Techbers, we specialize in creating innovative mobile applications tailored to meet your unique business needs. Our team of experienced developers combines creativity and technical expertise to deliver high-quality, user-friendly apps for both iOS and Android platforms.",
+
+  "/web-development-service":
+    "Transform your online presence with Techbers’ expert web development services. We create stunning, user-friendly websites tailored to your unique needs. Our solutions ensure seamless navigation, optimal performance, and scalability. Partner with us to elevate your digital journey and drive business growth!",
+
+  "/ai-service":
+    "Unlock the potential of artificial intelligence with Techbers’ innovative AI solutions. Our team harnesses advanced algorithms and machine learning to enhance decision-making and automate processes. From predictive analytics to natural language processing, we tailor AI strategies to fit your business needs. Elevate your operations and stay ahead of the competition with our cutting-edge AI services!",
+
+  "/saas-product-service":
+    "Experience seamless business solutions with Techbers' SaaS products, designed for flexibility and scalability. Our cloud-based applications empower teams to collaborate efficiently, streamline workflows, and enhance productivity. With user-friendly interfaces and robust security, we tailor our SaaS offerings to meet your unique business challenges.",
+
+  "/blockchain-service":
+    "Harness the power of blockchain technology with Techbers, where innovation meets security. Our tailored solutions ensure seamless transactions, data integrity, and enhanced transparency for your business.From developing smart contracts to creating decentralized applications, we empower you to navigate the digital frontier with confidence. Elevate your operations and embrace the future with our expert blockchain services!",
+
+  "/dev-ops-service":
+    "Transform your software delivery process with Techbers’ DevOps services. We integrate development and operations to streamline workflows, enhance collaboration, and accelerate product releases. Our expert team leverages automation and continuous monitoring to ensure high-quality software and reliable infrastructure. Achieve operational excellence and deliver value to your customers faster than ever before!",
+};
+
+export const defaultTitle2 =
+  "Are you searching for top-notch mobile and web development services that ensure unparalleled usability? Look no further. We are TechBers, a leading offshore software development company committed to delivering excellence.";
