@@ -1,10 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import "~owl.carousel/dist/assets/owl.carousel.css";
+@import "~owl.carousel/dist/assets/owl.theme.default.css";
 
 ::selection {
   background-color: #03315d;
   color: white;
+}
+
+/* ---- Custom Scroll Bar ---- */
+
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f6f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#01325f, #023b70);
+  border-radius: 2px;
 }
 
 * {
@@ -175,9 +191,17 @@ body,
   transform-origin: left;
 }
 
-@media (max-width: 499px) {
+@media (max-width: 599px) {
+  .text-lines3:hover::after {
+    width: 0;
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 599px) {
   .text-lines3::after {
     width: 0;
+    transform: scaleX(0);
   }
 }
 
@@ -230,7 +254,7 @@ body,
 
 .text-lines5:hover::after {
   transform: scaleX(1);
-  width: 75%;
+  width: 100%;
   transition: transform 0.5s ease-in, width 0.5s ease-in;
   transform-origin: left;
 }
@@ -273,6 +297,66 @@ body,
   }
 }
 
+.text-lines7 {
+  position: relative;
+}
+
+.text-lines7::after {
+  content: "";
+  background: linear-gradient(to right, #f3f3f3, black);
+  height: 2px;
+  position: absolute;
+  bottom: -15px;
+  left: 18%;
+  width: 20%;
+  transform: scaleX(1); /* Initially scaled to 0 width */
+  transform-origin: left; /* Start scaling from the left side */
+  transition: transform 0.5s ease-in, width 0.5s ease-in;
+}
+
+.text-lines7:hover::after {
+  transform: scaleX(1);
+  width: 60%;
+  transition: transform 0.5s ease-in, width 0.5s ease-in;
+  transform-origin: left;
+}
+
+@media (max-width: 499px) {
+  .text-lines7::after {
+    width: 0;
+  }
+}
+
+.text-lines8 {
+  position: relative;
+}
+
+.text-lines8::after {
+  content: "";
+  background: linear-gradient(to right, #f3f3f3, black);
+  height: 2px;
+  position: absolute;
+  bottom: -15px;
+  left: 14%;
+  width: 20%;
+  transform: scaleX(1); /* Initially scaled to 0 width */
+  transform-origin: left; /* Start scaling from the left side */
+  transition: transform 0.5s ease-in, width 0.5s ease-in;
+}
+
+.text-lines8:hover::after {
+  transform: scaleX(1);
+  width: 70%;
+  transition: transform 0.5s ease-in, width 0.5s ease-in;
+  transform-origin: left;
+}
+
+@media (max-width: 499px) {
+  .text-lines8::after {
+    width: 0;
+  }
+}
+
 .icon-image {
   filter: invert(0); /* Default black */
   transition: filter 0.2s ease-in-out; /* Smooth transition */
@@ -300,6 +384,30 @@ body,
 }
 
 .text-mains2:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.text-mains2_pro {
+  position: relative;
+}
+
+.text-mains2_pro::after {
+  content: "";
+  background: #7c7b7b;
+  height: 2px;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 50%;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: all 0.4s ease-in;
+}
+
+.text-mains2_pro:hover::after {
+  transition: all 0.4s ease-in;
+  width: 100%;
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -511,10 +619,19 @@ body,
   filter: brightness(500%) contrast(500%) saturate(0%) blur(0px)
     hue-rotate(90deg);
 }
+.prologo2 {
+  filter: brightness(500%) contrast(500%) saturate(0%) blur(0px)
+    hue-rotate(90deg);
+}
 
-/* .prologo:hover {
+.prologo3 {
+  filter: brightness(150%) contrast(150%) saturate(0%) blur(0px)
+    hue-rotate(90deg);
+}
+
+.prologo3:hover {
   filter: none;
-}  */
+}
 
 .preloader {
   display: flex;
@@ -961,4 +1078,37 @@ body {
 
 .animate-spin-slow {
   animation: spinSlow 20s linear infinite;
+}
+
+.custom-slider {
+  transition: transform 0.5s ease; /* Smooth out the transition */
+}
+.leadhight {
+  line-height: 70px;
+}
+
+.transaad {
+  /* transform: translate(50%, 0%); */
+  display: flex;
+  flex-wrap: wrap;
+  justify-items: center;
+  justify-content: center;
+}
+
+.style_text_line {
+  line-height: 3rem; /* or whatever line height you need */
+}
+@media screen and (max-width: 499px) {
+  .style_text_line {
+    line-height: 2rem; /* or whatever line height you need */
+  }
+}
+
+.style_text_line2 {
+  line-height: 3rem; /* or whatever line height you need */
+}
+@media screen and (max-width: 899px) {
+  .style_text_line2 {
+    line-height: 2rem; /* or whatever line height you need */
+  }
 }

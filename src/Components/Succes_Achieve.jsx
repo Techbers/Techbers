@@ -26,11 +26,11 @@ const Succes_Achieve = () => {
   }, []);
 
   return (
-    <section className='px-2 py-10 mt-8 md3:my-14 mb-14 md1:px-5'>
+    <section className='px-2 py-10 mt-8 md3:my-20 mb-14 md1:px-5'>
       <div className='items-center justify-between md1:flex'>
         <div className="">
-          <h2 className='md1:text-5xl text-4xl md1:text-start text-center font-semibold md9:w-[500px]' style={{ lineHeight: "70px" }}>
-            Our Success and Achievement
+          <h2 className='md1:text-4xl md9:text-3xl text-2xl md1:text-start text-center font-semibold md9:w-[600px] leadhight' style={{"lineHeight":"50px"}}>
+            Our Proud Moments and Accomplishments
           </h2>
           <p className='md1:w-[500px] text-base font-normal pt-6 md1:text-start text-center'>
             Techbers stands out as a top software development company, earning high rankings and rave reviews.
@@ -50,9 +50,8 @@ const Succes_Achieve = () => {
             {[...Array(5)].map((_, index) => (
               <i
                 key={index}
-                className={`fa-solid fa-star text-3xl transition ease-out ${
-                  isVisible ? 'animate-bounceWave' : 'text-color1'
-                }`}
+                className={`fa-solid fa-star text-3xl transition ease-out ${isVisible ? 'animate-bounceWave text-yellow-400' : 'text-color1'
+                  }`}
                 style={{
                   animationDelay: `${index * 0.5}s`, // Staggered animation delay
                   animationFillMode: 'forwards', // Ensure the animation stays after it completes

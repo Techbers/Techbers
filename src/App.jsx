@@ -1,4 +1,9 @@
 import { useEffect, useState } from "react";
+// import Web_App from "./Components/Services_Components/Web_App";
+// import AI_Product from "./Components/Services_Components/AI_Product";
+// import Blockchain from "./Components/Services_Components/Blockchain";
+// import Saas_Product from "./Components/Services_Components/Saas_Product";
+// import Dev_Ops from "./Components/Services_Components/Dev_Ops";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./Components/Header";
 import Services from "./Components/Services";
@@ -19,7 +24,6 @@ import Get_in_touch from "./Components/Get_in_touch";
 import Preloader from "./Components/Preloader";
 import Skelton from "./Components/SkeltonLoader/Skelton";
 import { Digital, Graphics, coreservice, webdata } from "./Constants";
-import DevelopmentSer from "./Components/Developmentservices/DevelopmentSer";
 import Website_Development from "./Components/Website_Development";
 import Mobile_App from "./Components/Services_Components/Mobile_App";
 import Web_develop from "./Components/Services_Components/Web_develop";
@@ -29,12 +33,7 @@ import Block_chain from "./Components/Services_Components/Block_chain";
 import Dev_ops from "./Components/Services_Components/Dev_ops";
 import Technologies_ferm from "./Components/Services_Components/Technologies_ferm";
 import How_We_Elevate from "./Components/How We Elevate";
-// import Web_App from "./Components/Services_Components/Web_App";
-// import AI_Product from "./Components/Services_Components/AI_Product";
-// import Blockchain from "./Components/Services_Components/Blockchain";
-// import Saas_Product from "./Components/Services_Components/Saas_Product";
-// import Dev_Ops from "./Components/Services_Components/Dev_Ops";
-
+import Our_process from "./Components/Our_process";
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [showTechbersSkeleton, setShowTechbersSkeleton] = useState(true);
@@ -82,7 +81,6 @@ const App = () => {
     const matchingService = coreservice.find(
       (service) => service.link === currentPath
     );
-    console.log("Matching service:", matchingService);
     if (matchingService) {
       setShowTechbersSkeleton(true);
       setTimeout(() => {
@@ -145,10 +143,11 @@ const App = () => {
             <Our_work />
             <OurValues />
             <Why_us />
-           
+
             <Succes_Achieve />
             <Clients round="3xl" mar="4" />
             <Our_partners />
+
             <Contect_us />
             <DowntoUp />
             <Footer />
@@ -168,9 +167,10 @@ const App = () => {
                     <Our_work />
                     <OurValues />
                     <Why_us />
-                   
+
                     <Succes_Achieve />
                     <Clients round="3xl" mar="4" />
+                    <Our_process />
                     <Our_partners />
                     <Contect_us />
                     <DowntoUp />
@@ -187,8 +187,8 @@ const App = () => {
                     <>
                       <Header title="Custom Website and Software Developmet Company" />
                       <Our_works />
-                      <Services />
-                      <Clients round="3xl" mar="4" />
+                      {/* <Services /> */}
+                      {/* <Clients round="3xl" mar="4" /> */}
                       <Contect_us />
                       <DowntoUp />
                       <Footer />
@@ -201,21 +201,59 @@ const App = () => {
                 path="/about-techber"
                 element={
                   <>
-                    {showTechbersSkeleton ? (
-                      <Skelton />
-                    ) : (
-                      <>
-                        <Header />
-                        <TechBers />
-                        <OurValues />
-                        <DowntoUp />
-                        <Services />
-                       
-                        <Clients />
-                        <Contect_us />
-                        <Footer />
-                      </>
-                    )}
+
+
+                    <Header />
+                    <TechBers />
+                    <OurValues />
+                    <DowntoUp />
+                    <Services />
+
+                    <Clients />
+                    <Contect_us />
+                    <Footer />
+                  </>
+                }
+              />
+
+              <Route
+                path="/blogs"
+                element={
+                  <>
+
+
+                    <Header />
+                    <Footer />
+                  </>
+                }
+              />
+
+              <Route
+                path="/services"
+                element={
+                  <>
+                    <Header />
+                    <Our_work />
+                    <Footer />
+
+                  </>
+                }
+              />
+
+              <Route
+                path="/contact-us"
+                element={
+                  <>
+                    <Header />
+                    <Get_in_touch />
+                    <OurValues />
+                    <Our_work />
+                    <Services />
+
+                    <Clients />
+                    <Contect_us />
+                    <DowntoUp />
+                    <Footer />
                   </>
                 }
               />
@@ -225,9 +263,8 @@ const App = () => {
                 element={
                   <>
                     <Header />
-                    <Technologies_ferm />
                     <Mobile_App />
-
+                    <Contect_us />
                     <Footer />
                   </>
                 }
@@ -238,8 +275,8 @@ const App = () => {
                 element={
                   <>
                     <Header />
-                    <Technologies_ferm />
                     <Web_develop />
+                    <Contect_us />
                     <Footer />
                   </>
                 }
@@ -250,8 +287,8 @@ const App = () => {
                 element={
                   <>
                     <Header />
-                    <Technologies_ferm />
                     <AI_Based />
+                    <Contect_us />
                     <Footer />
                   </>
                 }
@@ -290,7 +327,9 @@ const App = () => {
                   </>
                 }
               />
-              {webdata.map((service) => (
+
+
+              {/* {webdata.map((service) => (
                 <Route
                   key={service.id}
                   path={`${service.link}`}
@@ -302,7 +341,6 @@ const App = () => {
                         <>
                           <Header />
                           <DevelopmentSer />
-                          {/* <DowntoUp /> */}
                           <Website_Development />
                           <QuickService />
                           <Our_work />
@@ -364,30 +402,13 @@ const App = () => {
                     </>
                   }
                 />
-              ))}
+              ))} */}
 
-              <Route
-                path="/contact-us"
-                element={
-                  <>
-                    <Header />
-                    <Get_in_touch />
-                    <OurValues />
-                    <Our_work />
-                    <Services />
-                   
-                    <Clients />
-                    <Contect_us />
-                    <DowntoUp />
-                    <Footer />
-                  </>
-                }
-              />
             </Routes>
           </div>
         )}
       </div>
-    </section>
+    </section >
   );
 };
 

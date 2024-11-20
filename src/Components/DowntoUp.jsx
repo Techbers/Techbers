@@ -8,7 +8,7 @@ const DowntoUp = () => {
         const handleScroll = () => {
             const totalHeight = document.body.scrollHeight - window.innerHeight;
             const scrollPosition = window.scrollY;
-            const visibilityThreshold = totalHeight * 0.060; // Lowered to 5%
+            const visibilityThreshold = totalHeight * 0.078; // Lowered to 5%
 
             setbtnshow(scrollPosition > visibilityThreshold && scrollPosition < totalHeight - visibilityThreshold);
         };

@@ -2,7 +2,7 @@ import { whychoose } from "../Constants/Whychoose";
 
 const Why_us = () => {
   return (
-    <section className="px-8 py-10 mt-20 ss1:px-20 mx2:px-14 bg-servicecolortec">
+    <section className="px-8 py-10 mt-32 ss1:px-20 mx2:px-14 bg-servicecolortec">
       <h4 className="text-sm text-center text-gray-400">SOME REASONS</h4>
       <h4 className="py-3 text-3xl font-bold text-center">Why Choose Us?</h4>
       <div className="grid grid-cols-1 mt-10 md14:grid-cols-2 md8:grid-cols-3 md10:gap-x-4 gap-x-20 gap-y-24">
@@ -165,6 +165,7 @@ const Why_us = () => {
             <p className="pt-4 text-sm text-gray-600 md4:text-md">Showcase our expertise in delivering software tailored to specific industries, enhancing effectiveness.</p>
           </div>
         </div>
+        
       </div>
     </section>
   );

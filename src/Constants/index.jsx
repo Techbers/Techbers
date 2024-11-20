@@ -1,5 +1,21 @@
 // Headers Link
 export const navLinks = [
+
+  {
+    id: "/cases",
+    title: "Cases",
+  },
+  {
+    id: "/about-techber",
+    title: "About TechBers",
+  },
+  {
+    id: "/blogs",
+    title: "Blogs",
+  },
+
+];
+export const navLinks2 = [
   {
     id: "/about-techber",
     title: "About TechBers",
@@ -8,6 +24,15 @@ export const navLinks = [
     id: "/cases",
     title: "Cases",
   },
+  {
+    id: "/services",
+    title: "Services",
+  },
+  {
+    id: "/blogs",
+    title: "Blogs",
+  },
+
 ];
 
 // Services dropdown
@@ -16,36 +41,36 @@ export const webdata = [
   {
     id: 1,
     webtitle: "Front-End Development",
-    link: "/front-end-development-service",
+    link: "/services",
   },
 
   {
     id: 2,
     webtitle: "Back-End Development",
-    link: "/back-end-development-service",
+    link: "/services",
   },
 
   {
     id: 3,
     webtitle: "E-commerce Development",
-    link: "/e-commerce-development-service",
+    link: "/services",
   },
 
   {
     id: 4,
     webtitle: "Web Application Development",
-    link: "/web-application-development-service",
+    link: "/services",
   },
 
   {
     id: 5,
     webtitle: "Mobile Responsive Design",
-    link: "/mobile-responsive-development-service",
+    link: "/services",
   },
   {
     id: 6,
     webtitle: "API Development",
-    link: "/api-development-service",
+    link: "/services",
   },
 ];
 
@@ -53,35 +78,73 @@ export const Digital = [
   {
     id: 1,
     webtitle: "Social Media Marketing (SMM)",
-    link: "/smm-services",
+    link: "/services",
   },
   {
     id: 2,
     webtitle: "Search Engine Optimization (SEO):",
-    link: "/seo-services",
+    link: "/services",
   },
 
   {
     id: 3,
     webtitle: "Content Marketing",
-    link: "/contanr-merketing-services",
+    link: "/services",
   },
 
   {
     id: 4,
     webtitle: "Affiliate Marketing",
-    link: "/affiliate-marketing-services",
+    link: "/services",
   },
 
   {
     id: 5,
     webtitle: "Mobile Marketing",
-    link: "/mobile-marketing-services",
+    link: "/services",
   },
   {
     id: 6,
     webtitle: "Conversion Rate Optimization (CRO)",
-    link: "/cro-services",
+    link: "/services",
+  },
+];
+
+
+export const Video_edit = [
+  {
+    id: 1,
+    webtitle: "Branding and Logo Design",
+    link: "/services",
+  },
+
+  {
+    id: 2,
+    webtitle: "Game Design Graphics",
+    link: "/services",
+  },
+
+  {
+    id: 3,
+    webtitle: "Print Design",
+    link: "/services",
+  },
+
+  {
+    id: 4,
+    webtitle: "Web Design",
+    link: "/services",
+  },
+
+  {
+    id: 5,
+    webtitle: "UI/UX Design",
+    link: "/services",
+  },
+  {
+    id: 6,
+    webtitle: "Advertising Design:",
+    link: "/services",
   },
 ];
 
@@ -89,36 +152,36 @@ export const Graphics = [
   {
     id: 1,
     webtitle: "Branding and Logo Design",
-    link: "/branding-logo-design-services",
+    link: "/services",
   },
 
   {
     id: 2,
     webtitle: "Game Design Graphics",
-    link: "/games-graphics-design-services",
+    link: "/services",
   },
 
   {
     id: 3,
     webtitle: "Print Design",
-    link: "/print-designs-services",
+    link: "/services",
   },
 
   {
     id: 4,
     webtitle: "Web Design",
-    link: "/web-designs-services",
+    link: "/services",
   },
 
   {
     id: 5,
     webtitle: "UI/UX Design",
-    link: "/ui-ux-serivces",
+    link: "/services",
   },
   {
     id: 6,
     webtitle: "Advertising Design:",
-    link: "/advertising-design-service",
+    link: "/services",
   },
 ];
 
@@ -166,55 +229,126 @@ export const coreservice = [
     icon: "dev-ops-icon2.png",
     // <i class="fa-solid fa-laptop-file"></i>
   },
-  // {
-  //   title: "Social",
-  //
-  //     "Fostering connections through advanced web and app development solutions on B2B, B2C, and C2C blockchain platforms for social engagement",
-  //   link: "/social",
-  //   icon: "fa-solid fa-icons fa-fw fa-2x text-white text-xl icons",
-  //   // <i class="fa-solid fa-user"></i>
-  // },
-  // {
-  //   title: "Real Estate",
-  //
-  //     "Elevating the real estate experience with cutting-edge web and app development solutions across B2B, B2C, and C2C blockchain platforms",
-  //   link: "/real-estate",
-  //   icon: "fa-brands fa-font-awesome-flag fa-fw fa-2x text-white text-xl icons",
-  // },
-  // {
-  //   title: "weather",
-  //
-  //     "Enhancing weather experiences with cutting-edge web and app development solutions across B2B, B2C, and C2C blockchain platforms",
-  //   link: "/weather",
-  //   icon: "fa-solid fa-cloud text-white text-xl icons",
-  //   // <i class="fa-solid fa-cloud"></i>
-  // },
-  // {
-  //   title: "Technical ",
-  //
-  //     "Enhancing weather experiences with cutting-edge web and app development solutions across B2B, B2C, and C2C blockchain platforms",
-  //   link: "/technical",
-  //   icon: "fa-solid fa-gears text-white text-xl icons",
-  //   // <i class="fa-solid fa-gears"></i>
-  // },
-  // {
-  //   title: "E-Learning",
-  //
-  //     "Enhancing weather experiences with cutting-edge web and app development solutions across B2B, B2C, and C2C blockchain platforms",
-  //   link: "/e-Learning",
-  //   icon: "fa-solid fa-graduation-cap text-white text-xl icons",
-  //   // <i class="fa-solid fa-graduation-cap"></i>
-  // },
-
-  // {
-  //   title: "Landing Page Design and Optimization",
-  //
-  //     "Enhancing weather experiences with cutting-edge web and app development solutions across B2B, B2C, and C2C blockchain platforms",
-  //   link: "/landing-pages",
-  //   icon: "fa-solid fa-object-group text-white text-xl icons",
-  //   // <i class="fa-solid fa-object-group"></i>
-  // },
 ];
+
+
+export const coreservice2 = [
+  {
+    title: "React Native App Development",
+    descrip: "Create dynamic, high-performing mobile apps for both iOS and Android using React Native, ensuring efficient development with a single codebase.",
+    link: "/mobile-app-development-service",
+    icon: "mobile-icon.png",
+  },
+  {
+    title: "iOS App Development",
+    link: "/web-development-service",
+    icon: "led-icon.png",
+    descrip: "Develop powerful, seamless, and intuitive iOS applications tailored to Apple’s ecosystem, offering an excellent user experience.",
+    // <i class="fa-solid fa-volleyball"></i>
+  },
+  {
+    title: "Android App Development",
+
+    descrip: "Build feature-rich, scalable Android applications designed to deliver exceptional performance and reliability on all Android devices.",
+    link: "/ai-service",
+    icon: "ai-icon.png",
+    // <i class="fa-solid fa-money-bill-wheat"></i>
+  },
+  {
+    title: "DApp Development Services",
+    descrip: "Specialized development for decentralized applications (DApps) with robust security and transparency, using blockchain technology for a user-centric approach.",
+    link: "/saas-product-service",
+    icon: "saas-icon.png",
+    // <i class="fa-solid fa-business-time"></i>
+  },
+  {
+    title: "Hybrid/Cross-Platform App Development",
+    descrip: "Develop hybrid and cross-platform applications that provide a native-like experience across multiple platforms, maximizing reach and minimizing costs.",
+    link: "/blockchain-service",
+    icon: "blockchain-icon.png",
+    // <i class="fa-solid fa-earth-americas"></i>
+  },
+
+  {
+    title: "App Store Optimization (ASO)",
+    descrip: "Boost app visibility and download rates on the App Store and Google Play with expert optimization strategies tailored to improve discoverability and rankings.",
+    link: "/dev-ops-service",
+    icon: "dev-ops-icon2.png",
+    // <i class="fa-solid fa-laptop-file"></i>
+  },
+
+
+  {
+    title: "Enterprise App Development",
+    descrip: "Develop robust, secure, and scalable enterprise apps designed to streamline business processes, improve efficiency, and empower organizational growth.",
+    link: "/dev-ops-service",
+    icon: "dev-ops-icon2.png",
+    // <i class="fa-solid fa-laptop-file"></i>
+  },
+];
+
+
+
+export const coreservice3 = [
+  {
+    title: "Custom Website Development",
+    descrip: "Create dynamic, responsive websites tailored to your business needs, ensuring a seamless user experience across all devices.",
+    link: "/custom-website-development-service",
+    icon: "website-icon.png",
+  },
+  {
+    title: "E-Commerce Website Development",
+    link: "/ecommerce-development-service",
+    icon: "ecommerce-icon.png",
+    descrip: "Develop feature-rich, scalable e-commerce websites designed to provide a smooth shopping experience and increase conversions.",
+  },
+  {
+    title: "Content Management Systems (CMS)",
+    descrip: "Build flexible, easy-to-manage websites with popular CMS platforms like WordPress, Drupal, or Joomla, giving you full control over content updates.",
+    link: "/cms-development-service",
+    icon: "cms-icon.png",
+  },
+  {
+    title: "Landing Page Development",
+    descrip: "Design and develop high-converting landing pages tailored to your marketing campaigns, ensuring an excellent first impression and increased lead generation.",
+    link: "/landing-page-service",
+    icon: "landing-page-icon.png",
+  },
+  {
+    title: "Web Application Development",
+    descrip: "Build powerful web applications that are secure, scalable, and tailored to meet your specific business needs, using the latest technologies.",
+    link: "/web-app-development-service",
+    icon: "web-app-icon.png",
+  },
+  {
+    title: "Search Engine Optimization (SEO)",
+    descrip: "Optimize your website to improve search engine rankings, drive organic traffic, and increase visibility in competitive markets.",
+    link: "/seo-service",
+    icon: "seo-icon.png",
+  },
+  {
+    title: "Website Maintenance & Support",
+    descrip: "Ensure your website runs smoothly with continuous updates, bug fixes, and improvements, offering long-term support to keep your site secure and functional.",
+    link: "/website-maintenance-service",
+    icon: "maintenance-icon.png",
+  },
+  {
+    title: "UI/UX Design",
+    descrip: "Create visually stunning and user-friendly website designs that focus on enhancing the user experience and driving engagement.",
+    link: "/ui-ux-design-service",
+    icon: "ui-ux-icon.png",
+  },
+  {
+    title: "Website Redesign",
+    descrip: "Transform outdated websites into modern, attractive, and functional designs that better represent your brand and improve user experience.",
+    link: "/website-redesign-service",
+    icon: "redesign-icon.png",
+  },
+];
+
+
+
+
 
 // Technologies dropdown
 
@@ -359,3 +493,5 @@ export const founderdata = [
     linkdin: "https://",
   },
 ];
+
+

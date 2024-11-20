@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do You Love Me?</title>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+  
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(45deg, #cf7bcf, #feb47b);
+        margin: 0;
+        overflow: hidden;
+        flex-direction: column;
+      }
+
+      h1 {
+        color: white;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .buttons-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+      }
+
+      .button {
+        padding: 15px 35px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 10px;
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+        font-weight: bold;
+      }
+
+      .yes-button {
+        background-color: #4caf50;
+      }
+
+      .no-button {
+        background-color: #f44336;
+      }
+
+      .yes-button:hover {
+        background-color: #45a049;
+      }
+
+      .no-button:hover {
+        background-color: #d32f2f;
+      }
+
+      .no-button-moving {
+        /* position: absolute; */
+        position: relative;
+        transition: transform 0.3s ease;
+      }
+
+      .message {
+        margin-top: 20px;
+        font-size: 2rem;
+        color: white;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div
+      class="tenor-gif-embed"
+      data-postid="15951299"
+      data-share-method="host"
+      data-aspect-ratio="1"
+      data-width="300px"
+    >
+      <a href="https://tenor.com/view/kittycass-peachcat-sad-heart-gif-15951299"
+        >Kittycass Peachcat GIF</a
+      >from <a href="https://tenor.com/search/kittycass-gifs">Kittycass GIFs</a>
+    </div>
+    <h1>Tuba do You Love Me?</h1>
+    <p class="" style="color: white; margin-top: -10px;">I know i am asking it again but i wanna ask it? </p>
+    <div class="buttons-container">
+      <button class="button yes-button" onclick="showLove()">Yes</button>
+      <button
+        class="button no-button no-button-moving"
+        id="noButton"
+        onclick="moveNo()"
+      >
+        No
+      </button>
+    </div>
+    <div class="message" id="message">
+      <p>💖 I love you too!</p>
+    </div>
+
+    <script>
+      const noButton = document.getElementById("noButton");
+      const message = document.getElementById("message");
+
+      function showLove() {
+        message.style.display = "block";
+      }
+
+      function moveNo() {
+        // Get a random position for the button to move
+        const randomX = Math.floor(Math.random() * 50) + 10; // Random position on X-axis (in percentage)
+        const randomY = Math.floor(Math.random() * 50) + 10; // Random position on Y-axis (in percentage)
+        // Move 'No' button to a new location
+        noButton.style.transform = `translate(${randomX}vw, ${randomY}vh)`;
+      }
+    </script>
+  </body>
+</html>

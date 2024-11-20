@@ -2,7 +2,7 @@ import React from "react";
 
 const Technologies_ferm = () => {
   return (
-    <section className="mx-2 mt-10 md5:mx-4">
+    <section className="mx-2 mt-20 md5:mx-4">
       <div></div>
       <div className="flex items-start justify-center ">
         <h2 className="md3:text-3xl md5:text-2xl text-xl font-bold text-center w-[800px] md3:leading-[50px] leading-[40px]">
@@ -13,7 +13,7 @@ const Technologies_ferm = () => {
           , including leading Fortune companies
         </h2>
       </div>
-      <div className="grid items-center justify-center grid-cols-2 gap-20 px-3 my-10 md5:flex md5:flex-wrap md5:px-0">
+      <div className="grid items-center justify-center grid-cols-2 px-3 my-10 md5:gap-36 gap-x-36 gap-y-20 md5:flex md5:flex-wrap md5:px-0">
         <img
           src="top_company_3.png"
           className="transition-all duration-300 ease-in-out cursor-pointer md15:h-28 hover:scale-110"

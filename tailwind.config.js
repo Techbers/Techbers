@@ -15,9 +15,17 @@ export default {
         moveAndSlide2: "moveAndSlide 0.7s ease-in-out",
         moveAndSlideicons: "moveAndSlideicons 0.4s ease-in-out",
         bounceWave: "bounceWave 1s ease-in-out infinite",
+        bounceWave2: "bounceWave2 1s ease-in-out infinite",
+        move: "move 1s ease-in-out forwards",
         "move-up-down2": "move-up-down2 0.5s ease-in-out",
+        "move-Up1": "move-Up1 0.8s ease-in-out forwards",
       },
       keyframes: {
+        move: {
+          "0%": { opacity: "0" },
+          "50%": { opacity: "1" },
+          "100%": { opacity: "0" },
+        },
         "move-up-down": {
           "0%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
@@ -44,6 +52,11 @@ export default {
           "0%": { transform: "translateY(0)", opacity: 0 },
           "70%": { transform: "translateY(-20px)", opacity: 1 }, // Made it move up in a linear fashion
           "100%": { transform: "translateY(-20px)", opacity: 1 }, // Made it move up in a linear fashion
+        },
+        "move-Up1": {
+          "0%": { transform: "translateY(0)", opacity: 0 },
+          "70%": { transform: "translateY(10px)", opacity: 1 }, // Made it move up in a linear fashion
+          "100%": { transform: "translateY(10px)", opacity: 1 }, // Made it move up in a linear fashion
         },
         moveAndSlide: {
           "0%": { transform: "translateX(0)", opacity: "1" }, // Start at the original position
@@ -76,6 +89,19 @@ export default {
           "100%": { transform: "translateY(0)" },
         },
         bounceWave: {
+          "0%, 50%": {
+            transform: "translateY(0)",
+            color: "#fbbf24", // Yellow color when bouncing (text-yellow-400)
+          },
+          "25%": {
+            transform: "translateY(-10px)", // Upward motion
+          },
+          "100%": {
+            transform: "translateY(0)",
+            color: "#9ca3af", // Gray color when bounce completes (text-gray-400)
+          },
+        },
+        bounceWave2: {
           "0%, 50%": {
             transform: "translateY(0)",
             color: "#fbbf24", // Yellow color when bouncing (text-yellow-400)
@@ -124,6 +150,8 @@ export default {
         ss1: "1201px",
         "ss6:": "700px",
         "ss7:": "830px",
+        "ss8:": "1130px",
+        "ss9:": "801px",
       },
       backgroundColor: {
         primarycolor: "#163653",

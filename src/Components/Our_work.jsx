@@ -34,7 +34,7 @@ const Our_work = () => {
             </div>
 
             <Link to="/cases">
-              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-opacity duration-700 ease-in-out">
+              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-all duration-700 ease-in-out group-hover:animate-move-Up1">
                 <div className="inline-block text-xs text-white mx3:text-sm mx2:text-lg group-hover:bg-white group-hover:text-black group-hover:px-2 group-hover:py-2 group-hover:rounded-sm group-hover:font-normal ">
                   <h2 className="">Read More </h2>
                 </div>
@@ -76,7 +76,7 @@ const Our_work = () => {
             </div>
 
             <Link to="/cases">
-              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-opacity duration-700 ease-in-out">
+              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-all duration-700 ease-in-out group-hover:animate-move-Up1">
                 <div className="inline-block text-xs text-white mx3:text-sm mx2:text-lg group-hover:bg-white group-hover:text-black group-hover:px-2 group-hover:py-2 group-hover:rounded-sm group-hover:font-normal ">
                   <h2 className="">Read More </h2>
                 </div>
@@ -117,7 +117,7 @@ const Our_work = () => {
             </div>
 
             <Link to="/cases">
-              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-opacity duration-700 ease-in-out">
+              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-all duration-700 ease-in-out group-hover:animate-move-Up1">
                 <div className="inline-block text-xs text-white mx3:text-sm mx2:text-lg group-hover:bg-white group-hover:text-black group-hover:px-2 group-hover:py-2 group-hover:rounded-sm group-hover:font-normal ">
                   <h2 className="">Read More </h2>
                 </div>
@@ -159,7 +159,7 @@ const Our_work = () => {
             </div>
 
             <Link to="/cases">
-              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[92%] mx3:top-[80%] top-[74%] group-hover:block hidden opacity-1 transition-opacity duration-700 ease-in-out">
+              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[92%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-all duration-700 ease-in-out group-hover:animate-move-Up1">
                 <div className="inline-block text-xs text-white mx3:text-sm mx2:text-lg group-hover:bg-white group-hover:text-black group-hover:px-2 group-hover:py-2 group-hover:rounded-sm group-hover:font-normal ">
                   <h2 className="">Read More </h2>
                 </div>
@@ -168,7 +168,7 @@ const Our_work = () => {
 
             {/* services Name */}
             <Link to="/cases">
-              <div className="absolute hidden mx2:inset-12 mx3:inset-7 inset-5 group-hover:inline-block group-hover:animate-move-down2 mx2:top-[90%] mx3:top-[75%] top-[67%]">
+              <div className="absolute hidden mx2:inset-12 mx3:inset-7 inset-5 group-hover:inline-block group-hover:animate-move-down2 mx2:top-[91%] mx3:top-[75%] top-[67%]">
                 <div className="flex items-center gap-4 transition-all duration-700 ease-in-out">
                   <h2 className="text-xs text-white mx3:text-sm mx2:text-lg">Website Development</h2>
                   <div className="text-sm text-orange-600 mx2:text-xl animate-move-left3">
@@ -201,7 +201,7 @@ const Our_work = () => {
 
 
             <Link to="/cases">
-              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-opacity duration-700 ease-in-out">
+              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-all duration-700 ease-in-out group-hover:animate-move-Up1">
                 <div className="inline-block text-xs text-white mx3:text-sm mx2:text-lg group-hover:bg-white group-hover:text-black group-hover:px-2 group-hover:py-2 group-hover:rounded-sm group-hover:font-normal ">
                   <h2 className="">Read More </h2>
                 </div>
@@ -239,7 +239,7 @@ const Our_work = () => {
             </div>
 
             <Link to="/cases">
-              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-opacity duration-700 ease-in-out">
+              <div className="absolute mx2:inset-12 mx3:inset-7 inset-5 mx2:top-[85%] mx3:top-[80%] md14:top-[74%] top-[80%] group-hover:block hidden opacity-1 transition-all duration-700 ease-in-out group-hover:animate-move-Up1">
                 <div className="inline-block text-xs text-white mx3:text-sm mx2:text-lg group-hover:bg-white group-hover:text-black group-hover:px-2 group-hover:py-2 group-hover:rounded-sm group-hover:font-normal ">
                   <h2 className="">Read More </h2>
                 </div>
@@ -291,9 +291,6 @@ const Our_work = () => {
             </div>
 
           </div>  */}
-
-
-
         </div>
       </div>
     </section>

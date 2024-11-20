@@ -1,28 +1,69 @@
 export const clientdatasucc = [
+  // one 
   {
-    img: "./b29f8b8c-a3e3-4360-b289-9d03fd253e1e.jpeg",
-    title: "Lucy emily ",
+    img: "James.jpeg",
+    title: "James Oliver",
     logo: "fa-brands fa-linkedin text-blue-400 text-xl",
     country: "America",
     countrylogo: "./united-states-flag-icon.png",
-    desc: "Emily Johnson, an esteemed client of ours, holds Techbers in the highest regard. She effusively praises our team's unwavering commitment to excellence, innovative problem-solving prowess, and prompt customer assistance. Emily highlights Techbers' remarkable dedication to understanding her business intricacies, delivering bespoke solutions that consistently exceed expectations.She admires the collaborative ethos and seamless communication that characterized our partnership throughout the project. This collaborative spirit not only facilitated smooth interactions but also fostered an environment where ideas flourished and challenges were met head-on.Emily's glowing testimonial solidifies Techbers as her preferred partner for future endeavors, reflecting our unwavering dedication to providing top-tier service and innovative solutions tailored to each client's unique needs..",
+    desc: "James Oliver praises Techbers for innovative custom software. Their workflow and communication consistently exceed expectations, delivering exceptional results. A truly great experience working together.",
+    work: "Owner & CTO at Innovative Solutions"
   },
   {
-    img: "./pexels-christina-morillo-1181391.jpg",
-
+    img: "Maria.jpeg",
+    title: "Maria Gonzalez",
+    logo: "fa-brands fa-linkedin text-blue-400 text-xl",
+    country: "USA",
+    countrylogo: "./canada-flag-icon.png",
+    desc: "Maria Gonzalez commends Techbers for quality web development. Their clear communication and collaborative spirit brought her vision to life, creating a user-friendly platform aligned perfectly with her brand.",
+    work: "Founder at Creative Minds"
+  },
+  {
+    img: "anil.jpeg",
+    title: "Anil Kapoor",
+    logo: "fa-brands fa-linkedin text-blue-400 text-xl",
+    country: "Dubai",
+    countrylogo: "./Anil Kapoor.jpeg",
+    desc: "Anil Kapoor highlights Techbers' exceptional mobile app development. Their commitment to detail and innovative solutions consistently surpassed his expectations, resulting in a seamless project experience overall.",
+    work: "CEO at Tech Innovations"
+  },
+  {
+    img: "images.jpeg",
+    title: "Sophie Chen",
+    logo: "fa-brands fa-linkedin text-blue-400 text-xl",
+    country: "South Africa",
+    countrylogo: "./south-africa-flag-icon.png",
+    desc: "Sophie Chen praises Techbers for their creativity and expertise in UI/UX design. Their effective communication ensured her ideas translated into an intuitive, visually stunning user experience for all. Techbers is really supper.",
+    work: "Creative Director at Design Co."
+  },
+  
+  // second
+  {
+    img: "karli-33.webp",
+    title: "Lucy Emily",
+    logo: "fa-brands fa-linkedin text-blue-400 text-xl",
+    country: "America",
+    countrylogo: "./united-states-flag-icon.png",
+    desc: "Lucy Emily commends Techbers for their commitment to excellence and creative problem-solving. Their seamless communication ensured that every project aspect aligned perfectly with her vision for the project.",
+    work: "Project Manager at Visionary Projects"
+  },
+  {
+    img: "images (1).jpeg",
     title: "Max James",
     logo: "fa-brands fa-linkedin text-blue-400 text-xl",
     country: "USA",
     countrylogo: "./canada-flag-icon.png",
-    desc: "James Smith, a valued client of ours, is unequivocal in his praise for Techbers. He lauds our team's unwavering dedication to excellence, consistently delivering innovative solutions and providing prompt, reliable customer support. James emphasizes how Techbers goes above and beyond in comprehending his business intricacies, crafting customized solutions that not only meet but surpass his expectations,Central to James' endorsement is Techbers' collaborative approach and seamless communication. Throughout the project, our team's ability to engage in open dialogue, share ideas, and adapt to evolving needs has been instrumental in achieving success. James values this collaborative spirit, which not only fosters a strong working relationship but also ensures that every aspect of the project is aligned with his objectives,James's resounding endorsement cements Techbers as his preferred partner for future endeavors. It reflects not only our commitment to delivering exceptional service but also our ability to consistently deliver results that drive his business forward. With Techbers by his side, James is confident in facing future challenges and seizing new opportunities with unparalleled expertise and support.",
+    desc: "Max James honors Techbers for their commitment to quality and innovative solutions. The collaborative spirit defined their partnership, exceeding his expectations while achieving his business objectives seamlessly.",
+    work: "CEO at Market Insights"
   },
   {
-    img: "./pexels-mostafa-sannad-868113.jpg",
+    img: "clientrol.webp",
     title: "Olivia Taylor",
     logo: "fa-brands fa-linkedin text-blue-400 text-xl",
     country: "Dubai",
     countrylogo: "./australia-flag-icon.png",
-    desc: "Olivia Taylor, a cherished client in our roster, sings Techbers' praises with genuine admiration. He extols our team's steadfast dedication to excellence, citing our ability to consistently deliver forward-thinking solutions and responsive customer service as hallmarks of our partnership. Olivia underscores Techbers' exceptional talent for comprehending his business intricacies, crafting tailor-made solutions that consistently outshine the competition.Central to Olivia's commendation is Techbers' unwavering commitment to collaboration and seamless communication. Throughout the project lifecycle, our team's proactive engagement and transparent communication have fostered an environment of trust and mutual understanding. Olivia values this collaborative spirit, recognizing its role in not only meeting but surpassing project objectives with precision and efficiency.Olivia's heartfelt endorsement solidifies Techbers as his preferred partner for future endeavors. It reflects not only our track record of delivering exceptional results but also our steadfast dedication to nurturing long-term client relationships built on trust, expertise, and unwavering support. With Techbers at his side, Olivia is confident in navigating the challenges ahead and seizing new opportunities for growth and success.",
+    desc: "Olivia Taylor praises Techbers for their unwavering dedication to excellence and innovative solutions. Their seamless communication ensured that every detail aligned perfectly with her business objectives overall.",
+    work: "Owner at Digital Growth"
   },
   {
     img: "./pexels-pranav-digwal-32976.jpg",
@@ -30,14 +71,8 @@ export const clientdatasucc = [
     logo: "fa-brands fa-linkedin text-blue-400 text-xl",
     country: "South Africa",
     countrylogo: "./south-africa-flag-icon.png",
-    desc: "Harry Jones, a respected client within our network, holds Techbers in the highest regard. He commends our team's unwavering dedication to excellence, consistently delivering innovative solutions and responsive customer support. Harry emphasizes the value of Techbers' commitment to thoroughly understanding his business requirements, resulting in the delivery of tailored solutions that consistently surpass expectations.A key aspect of Harry's endorsement is Techbers' collaborative approach and seamless communication. Throughout the project lifecycle, our team's ability to engage in open dialogue, share insights, and adapt to evolving needs has been instrumental in achieving success. Harry values this collaborative spirit, which not only fosters a strong working relationship but also ensures that every aspect of the project is aligned with his objectives.Harry's glowing recommendation solidifies Techbers as his preferred partner for future endeavors. It reflects our proven track record of delivering exceptional results and providing unparalleled support to our clients. With Techbers as his trusted ally, Harry is confident in facing future challenges and seizing new opportunities with confidence and expertise",
+    desc: "Harry Jones commends Techbers for their unwavering commitment to excellence and innovative solutions. Their collaborative spirit ensured every project aspect aligned with his strategic goals during their partnership.",
+    work: "Founder at Data Solutions"
   },
+  // Third 
 ];
-
-export const images = [
-  {
-    index:1,
-    src: "./download.jpg"
-  },
-
-]

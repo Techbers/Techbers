@@ -8,7 +8,7 @@ const OurValues = () => {
     threshold: 0.5      // Trigger when 50% of the element is in view
   });
   return (
-    <section ref={ref} className="mx-4 mt-20 md3:-mt-[400px]">
+    <section ref={ref} className="mx-4 mt-20 md3:-mt-[350px]">
       <div className="">
       <div className="flex items-start justify-center">
           <h2 className="px-4 text-3xl font-semibold leading-normal text-center text-lines2 md9:text-4xl md4:px-20">
@@ -17,7 +17,7 @@ const OurValues = () => {
         </div>
 
 
-        <div className="flex justify-center">
+        <div className="flex justify-center md9:ml-10">
           <div className="grid grid-cols-2 pt-10 md8:grid-cols-5 md1:grid-cols-4 md4:grid-cols-3 md13:gap-x-40 md5:gap-x-40 md15:gap-x-48 gap-x-24 gap-y-10">
 
             <div className="flex flex-col px-2 ">

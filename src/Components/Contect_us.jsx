@@ -90,7 +90,7 @@ const Contect_us = () => {
             <div className=''>
                 {showAlert && !formSubmitted && (
                     <div className='relative flex items-center justify-center mx-4 md14:mx-0'>
-                        
+
                         <div className='bg-white md14:min-w-[30%] md6:max-w-[80%] z-[1000]  absolute top-[300px]  rounded-xl shadow-2xl  px-10 pt-8 pb-4'>
                             <h3 className='text-xl font-semibold text-center'>Something is wrong with your Contact!</h3>
                             <p className='pt-6 pb-4 font-semibold text-center'>Please Re-check your Contact Info</p>
@@ -101,7 +101,7 @@ const Contect_us = () => {
                                 <i className="text-2xl transition-all duration-300 ease-in-out fa-solid fa-circle-xmark hover:text-red-500"></i>
                             </span>
                         </div>
-                        
+
                     </div>
                 )}
             </div>
@@ -135,7 +135,7 @@ const Contect_us = () => {
 
 
                         <form action="" className='flex flex-col gap-10 mt-4 ' onSubmit={HandleSubmit}>
-                            
+
                             <div className='items-center justify-between hidden gap-8 -ml-1 md5:flex'>
                                 <div className='min-w-[47%]'>
                                     <label htmlFor="Name">
@@ -188,28 +188,31 @@ const Contect_us = () => {
                                     />
                                 </label>
                             </div>
-                            
-                            <div>
-                            <label htmlFor="">
-                                <textarea name="message" id="" rows="1" className='border-b-[1px] bg-transparent border-[#f7f7fe] w-full outline-none' placeholder='About Your project'
 
-                                    value={data.message}
-                                    onChange={Handlechaging}
-                                ></textarea>
-                            </label>
+                            <div>
+                                <label htmlFor="">
+                                    <textarea name="message" id="" rows="1" className='border-b-[1px] bg-transparent border-[#f7f7fe] w-full outline-none' placeholder='About Your project'
+
+                                        value={data.message}
+                                        onChange={Handlechaging}
+                                    ></textarea>
+                                </label>
                             </div>
-                            
+
 
 
                             <div className="flex items-center">
-                                <input type="checkbox" name="form_fields[privacy_policy]" id="form-field-privacy_policy" className="elementor-field elementor-size-sm elementor-acceptance-field" required="required" aria-required="true" data-gtm-form-interact-field-id="0" />
+                                <input type="checkbox" name="form_fields[privacy_policy]" id="form-field-privacy_policy" className="elementor-field elementor-size-sm elementor-acceptance-field cursor-pointer" required="required" aria-required="true" data-gtm-form-interact-field-id="0" />
                                 <label htmlFor="form-field-privacy_policy" className='mx-3'>
-                                    <p className='text-xs md15:text-sm'>By sending this for I confirm that I have read and accept the privacy policy</p>
+                                    <p className='text-xs md15:text-sm cursor-pointer'>By sending this for I confirm that I have read and accept the privacy policy</p>
                                 </label>
                             </div>
-                        
-                            <div className='flex items-center justify-center mt-14'>
-                                <button className='flex items-center gap-4 px-3 py-2 rounded button bg-servicecolor' type='submit'>Submit
+
+                            <div className='flex items-center justify-center mt-14 group transition-all duration-300 ease-in-out'>
+                                <button className='flex items-center gap-2 px-3 py-2 rounded button bg-servicecolor' type='submit'>
+                                    Submit
+                                    <i className="fa-solid fa-paper-plane text-lg group-hover:text-[#f5c2f7de]"></i>
+
 
                                     {showSuccessAlert && <div role="status" id='loading'>
                                         <svg aria-hidden="true" className="w-6 h-7 text-gray-400 animate-spin  fill-[#163653]" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">

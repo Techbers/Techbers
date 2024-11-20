@@ -18,57 +18,8 @@ export const titleMapping = {
     "Transform Your Workflow with Revolutionary SaaS Solutions!",
   "/dev-ops-service":
     "Unleashing the Power of Automation for Seamless DevOps Workflows!",
-  // "/social":
-  //   " Connecting People, Sharing, Building Communities with Social Web",
-  // "/real-estate":
-  //   "Unlocking Dreams, One Home at a Time Your Key to Real Estate Success",
-  // "/weather":
-  //   "Forecasting Tomorrow, Empowering Weathering Life's Changes Together",
-  // "/technical":
-  //   "Crafting Solutions, Coding Futures Engineering the Next Digital Era",
-  // "/e-Learning": "Discover, Learn, Grow, Your Gateway to Infinite Knowledge",
-  // "/landing-pages": "Captivate, Convert, Thrive your Journey to Online Success",
-
-  // websites
-  "/front-end-development-service":
-    "Creating captivating user experiences with innovative front-end development",
-  "/back-end-development-service":
-    "Creating captivating user experiences with innovative back-end development",
-  "/e-commerce-development-service":
-    "Empowering E-commerce Growth with Tailored Development Solutions",
-  "/web-application-development-service":
-    "Empowering businesses with dynamic, user-centric web applications",
-  "/mobile-responsive-development-service":
-    "Transforming ideas into intuitive, engaging mobile experiences",
-  "/api-development-service":
-    "Building seamless connections with powerful API solutions",
-
-  // digitals
-  "/seo-services": "Integrating APIs for optimized SEO marketing connections",
-  "/contanr-merketing-services":
-    "Maximizing outreach with tailored container marketing solutions",
-  "/smm-services":
-    "Elevating brand presence with dynamic SMM services for digital success",
-  "/affiliate-marketing-services":
-    "Driving growth through strategic affiliate marketing services for online expansion",
-  "/mobile-marketing-services":
-    "Expanding reach with targeted mobile marketing services for digital dominance",
-  "/cro-services":
-    "Enhancing conversions with tailored CRO services for online optimization",
-
-  // Graphics
-  "/branding-logo-design-services":
-    "Crafting brand identity with innovative logo design services for distinction",
-  "/games-graphics-design-services":
-    "Creating immersive experiences with  games graphics design services",
-  "/print-designs-services":
-    "Optimizing print materials with  design services for effective communication",
-  "/web-designs-services":
-    "Transforming online presence with customized web design services for excellence",
-  "/ui-ux-serivces":
-    "Crafting seamless user experiences with tailored UI/UX services for innovation",
-  "/advertising-design-service":
-    "Driving engagement with  advertising design services for effective campaigns",
+  "/services": "Your Gateway to Exceptional Solutions and Unmatched Expertise!",
+  "/blogs": "Dive into the Latest Tech Trends and Insights for a Smarter Tomorrow!"
 };
 
 export const titleMapping2 = {
@@ -93,6 +44,6 @@ export const titleMapping2 = {
 
 export const defaultTitle2 =
   "Are you searching for top-notch mobile and web development services that ensure unparalleled usability? Look no further. We are TechBers, a leading offshore software development company committed to delivering excellence.";
-  
+
 export const defaultTitle =
   "Elevating Your Business with Custom Software and Web Solutions";

@@ -1,14 +1,30 @@
 export const partners = [
     {
-        logos:"https://devhouse.co/wp-content/uploads/2023/02/agrisync.webp"
+        id: 1,
+        logo: "download__2_-removebg-preview.png",
+        h:"mx3:h-32 h-24"
     },
     {
-        logos:"https://devhouse.co/wp-content/uploads/2023/02/humana-2.webp"
+        id: 2,
+        logo: "logo_.png",
+        h:"mx3:h-32 h-24"
     },
     {
-        logos:"https://devhouse.co/wp-content/uploads/2023/02/harmos-1.webp"
+        id: 3,
+        logo: "Resumas1.webp",
+        h:"mx3:h-64 h-36 relative top-2"
     },
     {
-        logos:"https://devhouse.co/wp-content/uploads/2023/02/PUULSE-2.webp"
-    },    
+        id: 4,
+        logo: "FlipFlip_logoSite_SVG.webp",
+        h:"mx3:h-64 h-44"
+
+    },
+    
+    {
+        id: 6,
+        logo: "download__1_-removebg.png",
+        h:"mx3:h-64 h-44 mx3:mt-0 -mt-12 mx3:pt-8 pt-0"
+    },
+
 ]

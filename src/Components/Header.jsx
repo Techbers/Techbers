@@ -15,6 +15,8 @@ import {
   tech4,
   tech5,
   tech3,
+  navLinks2,
+  Video_edit,
 } from "../Constants";
 import { BiMenuAltRight } from "react-icons/bi";
 import { Link } from "react-router-dom";
@@ -134,33 +136,6 @@ const Header = () => {
     });
   }, []);
 
-  // for Technology Dropdown 2
-
-  const [open2, setOpen2] = useState(false);
-
-  const handleOutsideClick2 = () => {
-    setOpen2(!open2);
-  };
-
-  useEffect(() => {
-    const service2 = document.getElementById("servicebutton2");
-    const icon2 = document.getElementById("serviceicon2");
-    let rotated = false;
-
-    service2.addEventListener("click", function () {
-      if (!rotated) {
-        icon2.style.transform = "rotate(180deg)";
-        rotated = true;
-      } else {
-        icon2.style.transform = "rotate(0deg)";
-        rotated = false;
-      }
-
-      // Apply transition to smoothly animate the rotation
-      icon2.style.transition = "all 300ms ease-in-out";
-    });
-  }, []);
-  // for Technology Dropdown 2
 
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -175,9 +150,8 @@ const Header = () => {
       <div>
         <div className="">
           <nav
-            className={`flex justify-between items-center fixed right-0 md5:mx-[16px] mx-2 left-0 m-1 ${
-              isScrolled ? "boxheader py-3 px-4" : "md5:px-8 px-5 py-6"
-            }`}
+            className={`flex justify-between items-center fixed right-0 md5:mx-[16px] mx-2 left-0 m-1 ${isScrolled ? "boxheader py-3 px-4" : "md5:px-8 px-5 py-6"
+              }`}
             style={{ zIndex: 1000 }}
           >
             <div className="">
@@ -185,6 +159,8 @@ const Header = () => {
                 <img
                   src="./TB.png"
                   className="h-12 transition-all ease-in-out prologo md1:h-[52px] md5:h-15"
+
+                  // style={{"objectFit" :"contain" , "width":"15%" , "aspectRatio/":"3/5" , "mixBlendMode":"color-burn"}}
                   alt=""
                 />
                 <h3 className="font-bold text-[18px] cursor-pointer">
@@ -203,25 +179,12 @@ const Header = () => {
                     <Link to={link.id}>{link.title}</Link>
                   </li>
                 ))}
-                {/* <Dropdown
-                  color="white"
-                  openDropdown={openDropdown}
-                  setOpenDropdown={setOpenDropdown}
-                />
-
-                <Technologies
-                  openDropdown={openDropdown}
-                  setOpenDropdown={setOpenDropdown}
-                /> */}
 
                 <Dropdown
                   openDropdown={openDropdown}
                   setOpenDropdown={setOpenDropdown}
                 />
-                <Technologies
-                  openDropdown={openDropdown}
-                  setOpenDropdown={setOpenDropdown}
-                />
+
 
                 <Link to="/contact-us">
                   <button
@@ -237,22 +200,24 @@ const Header = () => {
             {/* sidebar */}
 
             <div
-              className={`h-menu2`}
+              className="block h-menu2 md1:hidden overflow-hidden"
               style={{ left: isSidebarVisible ? "0" : "-104%", zIndex: 1000 }}
               ref={outsideClickRef}
             >
               <div
-                className="flex items-end justify-end pt-5 cursor-pointer"
-                onClick={handleSidebarToggle}
+                className="flex items-end justify-end pt-5 mx-3"
               >
-                <i className="text-3xl text-black transition-all duration-200 ease-in-out fa-solid fa-circle-xmark hover:text-red-600"></i>
+                <i className="text-3xl text-black transition-all duration-200 ease-in-out cursor-pointer fa-solid fa-circle-xmark hover:text-red-600"
+                  onClick={handleSidebarToggle}
+                ></i>
               </div>
 
-              {navLinks.map((link) => (
-                <Link to={link.id} key={link.id}>
+              {navLinks2.map((link) => (
+                <Link to={link.id} key={link.id} >
                   <li
                     key={link.id}
                     className="text-[0.9rem] list-none hover:bg-gray-200 py-2 px-4 cursor-pointer"
+                    onClick={handleSidebarToggle} // Close sidebar on link click
                   >
                     <h2 className="text-black font-[500] hover:text-[#163653] transition-all duration-300 ease-in">
                       {link.title}
@@ -260,309 +225,18 @@ const Header = () => {
                   </li>
                 </Link>
               ))}
-
-              {/* <Dropdown color="black" marl="2" col="black" /> */}
-
-              <div
-                className="flex items-center gap-2 ml-4 text-black cursor-pointer"
-                onClick={handleOutsideClick1}
-                id="servicebutton"
-              >
-                <h2>Services</h2>
-                <i className="fa-solid fa-angle-up" id="serviceicon"></i>
+              <div className="relative top-[340px]">
+                <Link to="/contact-us">
+                  <button
+                    type="button"
+                    className="px-3 py-2 mt-2 ml-4 transition-all duration-200 ease-in-out rounded bg-primarycolor hover:bg-secondarycolor"
+                    onClick={handleSidebarToggle} // Close sidebar on button click
+                  >
+                    Keep in Touch
+                  </button>
+                </Link>
               </div>
 
-              {open1 && (
-                <div
-                  className={`md1:absolute left-0 right-0  -mt-4 top-24 max-w-full min-h-[430px] px-8 gap-y-8 gap-x-8 py-10  rounded-xl bg-primarycolor md10:overflow-y-hidden overflow-y-auto `}
-                  role="menu"
-                  aria-orientation="vertical"
-                  aria-labelledby="menu-button"
-                  tabIndex="-1"
-                >
-                  <div className="items-center justify-between overflow-y-auto md1:flex">
-                    {/* Your dropdown content */}
-                    <div className="">
-                      <ul className="">
-                        <div className="flex items-center gap-2 ">
-                          <i className="text-xl text-white fa-solid fa-globe"></i>
-                          <h2 className="text-base font-bold text-white">
-                            Custom Website Development
-                          </h2>
-                        </div>
-                        <div className="flex gap-3 mt-3 flex-col font-[500]">
-                          {webdata.map((webd) => (
-                            <li
-                              key={webd.id}
-                              className="text-white flex items-center gap-4 text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                              <Link to={webd.link} className="">
-                                <h2 className=" hover:text-[#4a78a7] transition-all duration-300 ease-in-out">
-                                  {webd.webtitle}
-                                </h2>
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* Digital Marketing */}
-
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex items-center gap-2 ">
-                          <i className="text-xl text-white fa-brands fa-digital-ocean"></i>
-                          <h2 className="text-base font-bold text-white ">
-                            Digital Marketing
-                          </h2>
-                        </div>
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {Digital.map((Digit) => (
-                            <li
-                              key={Digit.id}
-                              className="text-white flex items-center gap-4 text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                              {/* <i className="fa-regular fa-circle-dot text-[12px]"></i> */}
-                              <Link
-                                to={Digit.link}
-                                className="hover:text-[#395a7b] transition-all duration-300 ease-in-out "
-                              >
-                                {Digit.webtitle}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* Graphics Designing */}
-
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex items-center gap-2 ">
-                          <i className="text-xl text-white fa-solid fa-chart-simple"></i>
-                          <h2 className="text-base font-bold text-white">
-                            Graphic Designing
-                          </h2>
-                        </div>
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {Graphics.map((graphic) => (
-                            <li
-                              key={graphic.id}
-                              className="text-white flex items-center  gap-4  text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                              {/* <i className="fa-regular fa-circle-dot text-[12px]"></i> */}
-                              <Link
-                                to={graphic.link}
-                                className="hover:text-[#4a78a7] transition-all duration-300 ease-in-out"
-                              >
-                                {graphic.webtitle}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* video Animation */}
-
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex items-center gap-2 ">
-                          <i className="text-xl text-white fa-solid fa-chart-simple"></i>
-                          <h2 className="text-base font-bold text-white ">
-                            Video Animation
-                          </h2>
-                        </div>
-                        <div className="flex gap-3 mt-3 flex-col font-[500]">
-                          {Graphics.map((graphic) => (
-                            <li
-                              key={graphic.id}
-                              className="text-white flex items-center  gap-4  text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                              {/* <i className="fa-regular fa-circle-dot text-[12px]"></i> */}
-                              <Link
-                                to={graphic.link}
-                                className="hover:text-[#4a78a7] transition-all duration-300 ease-in-out"
-                              >
-                                {graphic.webtitle}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* <Technologies color="black" marl="2" col="black" /> */}
-              <div
-                className="flex items-center gap-2 ml-4 text-black cursor-pointer"
-                id="servicebutton2"
-                onClick={handleOutsideClick2}
-              >
-                <h2>Technologies</h2>
-                <i className={`fa-solid fa-angle-up`} id="serviceicon2"></i>
-              </div>
-
-              {open2 && (
-                <div
-                  className="md1:absolute left-0 right-0  top-24 md1:mx-2 min-h-[380px] max-w-full px-8   gap-y-8 gap-x-8 py-10  rounded-xl 
-                              bg-primarycolor
-                              md10:overflow-y-hidden overflow-y-auto 
-                          "
-                  role="menu"
-                  aria-orientation="vertical"
-                  aria-labelledby="menu-button"
-                  tabIndex="-1"
-                >
-                  <div className="grid-cols-2 md1:grid md2:grid-cols-3 gap-y-8 gap-x-14">
-                    {/* Website data */}
-                    <div className="">
-                      <ul className="">
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {tech1.map((webd) => (
-                            <li
-                              key={webd.id}
-                              className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                              <Link to={webd.link} className="">
-                                {webd.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* Website data */}
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {tech2.map((webd) => (
-                            <li
-                              key={webd.id}
-                              className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                              <Link to={webd.link} className="">
-                                {webd.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* Website data */}
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {tech4.map((webd) => (
-                            <li
-                              key={webd.id}
-                              className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                              <Link to={webd.link} className="">
-                                {webd.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* Website data */}
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {tech5.map((webd) => (
-                            <li
-                              key={webd.id}
-                              className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                              <Link to={webd.link} className="">
-                                {webd.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-
-                    {/* Website data */}
-                    <div className="mt-8 md1:mt-0">
-                      <ul className="">
-                        <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                          {tech3.map((webd) => (
-                            <li
-                              key={webd.id}
-                              className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                            >
-                              <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                              <Link to={webd.link} className="">
-                                {webd.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </div>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="items-center justify-between hidden gap-24 mt-10 md1:flex">
-                    <span>
-                      <h2 className="text-xl ">
-                        Keep in Touch with Our Expert Team Today
-                      </h2>
-                    </span>
-                    <div className="flex gap-4">
-                      <span>
-                        <h2 className="flex items-center gap-2 mb-3 ">
-                          <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                          Have a Question ?
-                        </h2>
-                        <a
-                          href="mailto:Abdulrehmanimranali7@gmail.com"
-                          className="text-base text-blue-600"
-                        >
-                          Abdulrehmanimranali7@gmail.com
-                        </a>
-                      </span>
-                      <span>
-                        <h2 className="flex items-center gap-2 mb-3 ">
-                          <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                          Have a Great Idea ?
-                        </h2>
-                        <a
-                          href="mailto:Ahsanfarooq@gmail.com"
-                          className="text-base text-blue-600"
-                        >
-                          Ahsanfarooq@gmail.com
-                        </a>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <Link to="/contact-us">
-                <button
-                  type="button"
-                  className="px-3 py-2 mt-2 ml-4 transition-all duration-200 ease-in-out rounded bg-primarycolor hover:bg-secondarycolor"
-                >
-                  Keep in Touch
-                </button>
-              </Link>
             </div>
 
             <div className="block cursor-pointer md1:hidden">
@@ -589,9 +263,9 @@ const Hero = React.memo(({ title, title2 }) => {
     const contactUsElement = document.getElementById("Contactus");
     if (contactUsElement) {
       contactUsElement.scrollIntoView({ behavior: "smooth" });
-      
+
       const currentPath = window.location.pathname;
-  
+
       if (
         currentPath === "/mobile-app-development-service" ||
         currentPath === "/web-development-service" ||
@@ -606,7 +280,7 @@ const Hero = React.memo(({ title, title2 }) => {
       }
     }
   }, []);
-  
+
 
   return (
     <section className="relative md9:h-[97vh] h-[90vh] md9:pt-[200px] md4:pt-[150px] pt-[190px] md5:pt-[190px] md5:pb-20 pb-10   md3:mx-6 mx-[0.3rem]">
@@ -653,7 +327,6 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        // Check if the dropdown is open, then close it
         if (isOpen) {
           setOpenDropdown(null);
         }
@@ -675,7 +348,7 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
   return (
     <section ref={dropdownRef}>
       <div
-        className="text-mains text-white ml-4 flex items-center gap-2 cursor-pointer text-[16px]"
+        className="text-mains text-white flex items-center gap-2 cursor-pointer text-[16px]"
         onClick={handleToggle}
         id="servicebutton"
       >
@@ -693,21 +366,19 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
             tabIndex="-1"
           >
             <div className="flex flex-wrap items-center justify-between overflow-y-auto gap-y-10 gap-x-20">
-              {/* Your dropdown content */}
-
+              {/* Custom Website Development */}
               <div>
                 <ul>
                   <div className="flex items-center gap-2">
                     <i className="text-xl text-white fa-solid fa-globe"></i>
-                    <h2 className="text-lg text-white text-mains">
-                      Custom Website Development
-                    </h2>
+                    <h2 className="text-lg leading-9 text-white text-lines4">Custom Website Development</h2>
                   </div>
                   <div className="flex gap-3 mt-3 flex-col font-[500]">
                     {webdata.map((webd) => (
                       <li
                         key={webd.id}
                         className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
+                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
                       >
                         <i className="fa-solid fa-circle-dot text-[10px]"></i>
                         <Link to={webd.link}>{webd.webtitle}</Link>
@@ -722,15 +393,14 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
                 <ul>
                   <div className="flex items-center gap-2">
                     <i className="text-xl text-white fa-brands fa-digital-ocean"></i>
-                    <h2 className="text-lg text-white text-mains">
-                      Digital Marketing
-                    </h2>
+                    <h2 className="text-lg leading-9 text-white text-lines4">Digital Marketing</h2>
                   </div>
                   <div className="flex gap-3 mt-3 flex-col font-[500]">
                     {Digital.map((Digit) => (
                       <li
                         key={Digit.id}
                         className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
+                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
                       >
                         <i className="fa-solid fa-circle-dot text-[10px]"></i>
                         <Link to={Digit.link}>{Digit.webtitle}</Link>
@@ -745,15 +415,14 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
                 <ul>
                   <div className="flex items-center gap-2">
                     <i className="text-xl text-white fa-solid fa-chart-simple"></i>
-                    <h2 className="text-lg text-white text-mains">
-                      Graphic Designing
-                    </h2>
+                    <h2 className="text-lg leading-9 text-white text-lines4">Graphic Designing</h2>
                   </div>
                   <div className="flex gap-3 mt-3 flex-col font-[500]">
                     {Graphics.map((graphic) => (
                       <li
                         key={graphic.id}
                         className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
+                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
                       >
                         <i className="fa-solid fa-circle-dot text-[10px]"></i>
                         <Link to={graphic.link}>{graphic.webtitle}</Link>
@@ -768,15 +437,14 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
                 <ul>
                   <div className="flex items-center gap-2">
                     <i className="text-xl text-white fa-solid fa-chart-simple"></i>
-                    <h2 className="text-lg text-white text-mains">
-                      Video Animation Development
-                    </h2>
+                    <h2 className="text-lg leading-9 text-white text-lines4">Video Animation Development</h2>
                   </div>
                   <div className="flex gap-3 mt-3 flex-col font-[500]">
-                    {webdata.map((webd) => (
+                    {Video_edit.map((webd) => (
                       <li
                         key={webd.id}
-                        className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
+                        className="text-white flex items-center gap-4 hover:text-gray-400 transition-all ease-in-out text-[15px]"
+                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
                       >
                         <i className="fa-solid fa-circle-dot text-[10px]"></i>
                         <Link to={webd.link}>{webd.webtitle}</Link>
@@ -791,9 +459,7 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
               <div className="mdnd:w-[600px] ">
                 <h3 className="text-4xl mdnd:text-start text-center font-bold leading-[60px]">
                   Our{" "}
-                  <span className="text-red-400 text-lines4">
-                    Acclaimed Industry
-                  </span>{" "}
+                  <span className="text-lines4">Acclaimed Industry</span>{" "}
                   Milestones
                 </h3>
               </div>
@@ -811,192 +477,7 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
   );
 };
 
-const Technologies = ({ openDropdown, setOpenDropdown }) => {
-  const dropdownRef = useRef(null);
-  const isOpen = openDropdown === "technologies";
 
-  const handleToggle = () => {
-    setOpenDropdown(isOpen ? null : "technologies");
-  };
 
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        // Check if the dropdown is open, then close it
-        if (isOpen) {
-          setOpenDropdown(null);
-        }
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen, setOpenDropdown]);
-
-  useEffect(() => {
-    const icon = document.getElementById("serviceicon2");
-    icon.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
-    icon.style.transition = "all 300ms ease-in-out";
-  }, [isOpen]);
-
-  return (
-    <section ref={dropdownRef}>
-      <div
-        className="text-mains text-white ml-4 flex items-center gap-2 cursor-pointer text-[16px]"
-        id="servicebutton2"
-        onClick={handleToggle}
-      >
-        <h2>Technologies</h2>
-        <i className="fa-solid fa-angle-up" id="serviceicon2"></i>
-      </div>
-
-      {isOpen && (
-        <div
-          className={`md1:absolute  right-0  top-28 md1:mx-10 max-w-fit px-8  gap-y-8 gap-x-8 py-10  rounded-xl 
-         bg-primarycolor 
-         lg:overflow-y-hidden overflow-y-scroll
-         min-h-full
-         `}
-          role="menu"
-          aria-orientation="vertical"
-          aria-labelledby="menu-button"
-          tabIndex="-1"
-        >
-          <div className="grid-cols-2 md1:grid md2:grid-cols-3 gap-y-8 gap-x-14">
-            {/* Website data */}
-            <div className="">
-              <ul className="">
-                <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                  {tech1.map((webd) => (
-                    <li
-                      key={webd.id}
-                      className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                    >
-                      <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                      <h2 className="inline cursor-pointer">{webd.title}</h2>
-                    </li>
-                  ))}
-                </div>
-              </ul>
-            </div>
-
-            {/* Website data */}
-            <div className="mt-8 md1:mt-0">
-              <ul className="">
-                <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                  {tech2.map((webd) => (
-                    <li
-                      key={webd.id}
-                      className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                    >
-                      <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                      <Link to={webd.link} className="">
-                        {webd.title}
-                      </Link>
-                    </li>
-                  ))}
-                </div>
-              </ul>
-            </div>
-
-            {/* Website data */}
-            <div className="mt-8 md1:mt-0">
-              <ul className="">
-                <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                  {tech4.map((webd) => (
-                    <li
-                      key={webd.id}
-                      className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                    >
-                      <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                      <Link to={webd.link} className="">
-                        {webd.title}
-                      </Link>
-                    </li>
-                  ))}
-                </div>
-              </ul>
-            </div>
-
-            {/* Website data */}
-            <div className="mt-8 md1:mt-0">
-              <ul className="">
-                <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                  {tech5.map((webd) => (
-                    <li
-                      key={webd.id}
-                      className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                    >
-                      <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                      <Link to={webd.link} className="">
-                        {webd.title}
-                      </Link>
-                    </li>
-                  ))}
-                </div>
-              </ul>
-            </div>
-
-            {/* Website data */}
-            <div className="mt-8 md1:mt-0">
-              <ul className="">
-                <div className="flex   gap-3 mt-3 flex-col font-[500]">
-                  {tech3.map((webd) => (
-                    <li
-                      key={webd.id}
-                      className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                    >
-                      <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                      <Link to={webd.link} className="">
-                        {webd.title}
-                      </Link>
-                    </li>
-                  ))}
-                </div>
-              </ul>
-            </div>
-          </div>
-
-          <div className="items-center justify-between hidden gap-24 mt-10 md1:flex">
-            <span>
-              <h2 className="lg:text-xl">
-                Keep in Touch with Our Expert Team Today
-              </h2>
-            </span>
-            <div className="flex gap-4">
-              <span>
-                <h2 className="flex items-center gap-2 mb-3 ">
-                  <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                  Have a Question ?
-                </h2>
-                <a
-                  href="mailto:Techbersbusiness@gmai.com"
-                  className="text-base text-blue-200"
-                >
-                  Techbersbusiness@gmai.com
-                </a>
-              </span>
-              <span>
-                <h2 className="flex items-center gap-2 mb-3 ">
-                  <i className="fa-solid fa-circle-dot text-[10px] "></i>
-                  Have a Great Idea ?
-                </h2>
-                <a
-                  href="mailto:Techbersholds@gmai.com"
-                  className="text-base text-blue-200"
-                >
-                  Techbersholds@gmai.com
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-};
 
 export default Header;
