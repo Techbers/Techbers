@@ -1,0 +1,33 @@
+import { Suspense } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls, useGLTF, Float, Environment } from '@react-three/drei'
+
+function ComputerModel() {
+  try {
+    const computer = useGLTF('/models/computer.glb')
+    return (
+      <Float speed={2} rotationIntensity={0.2} floatIntensity={0.5}>
+        <primitive 
+          object={computer.scene}
+          position={[0, -1.5, 0]}
+          scale={[2.5, 2.5, 2.5]}
+        />
+      </Float>
+    )
+  } catch {
+    return null
+  }
+}
+
+function Safe3DScene() {
+  return (
+    <Canvas gl={{ antialias: false }}>
+      <Suspense fallback={null}>
+        <ambientLight intensity={0.5} />
+        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
+        <ComputerModel />
+        <Environment preset="city" />
+      </Suspense>
+    </Canvas>
+  )
+}

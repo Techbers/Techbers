@@ -19,7 +19,7 @@ import {
   Video_edit,
 } from "../Constants";
 import { BiMenuAltRight } from "react-icons/bi";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   defaultTitle,
   titleMapping,
@@ -27,11 +27,9 @@ import {
   defaultTitle2,
 } from "./titleMapping";
 import { motion } from "framer-motion";
+import Sidebar from "./Sidebar";
 
 const Header = () => {
-  // ASO Animation
-
-  // Logic For SideBar
 
   const [isSidebarVisible, setSidebarVisibility] = useState(false);
 
@@ -140,14 +138,15 @@ const Header = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
 
   return (
-    <section className="relative text-white  md5:my-2.5 md5:mx-2.5 mx-2 my-2">
-      <img
-        src="./pexels-felix-mittermeier-956999.jpg"
-        className="absolute inset-0 object-cover w-full h-full rounded-2xl"
-        alt=""
-      />
+    <section className="relative text-white  md5:my-2.5 mx-[0.530rem] my-2">
+      <div className="wrapper rounded-2xl my-2 md9:h-[97.5vh] h-[91.5vh]">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+        <div id="title"></div>
+      </div>
 
-      <div>
+      <div className="relative md16:top-[-740px] top-[-750px]">
         <div className="">
           <nav
             className={`flex justify-between items-center fixed right-0 md5:mx-[16px] mx-2 left-0 m-1 ${isScrolled ? "boxheader py-3 px-4" : "md5:px-8 px-5 py-6"
@@ -186,69 +185,33 @@ const Header = () => {
                 />
 
 
-                <Link to="/contact-us">
-                  <button
-                    type="button"
-                    className="button3 bg-primarycolor text-white px-3 py-3 rounded flex items-center gap-4 text-[16px] transition-transform duration-300 ease-in-out hover:animate-move-up-down"
-                  >
-                    Keep in touch
-                  </button>
-                </Link>
+                <motion.div
+                  className="ml-auto" // This pushes it to the end
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Link to="/contact-us">
+                    <button
+                      type="button"
+                     className="flex items-center gap-4 px-4 py-3 text-white transition-all duration-300 ease-in-out rounded-lg shadow-lg hover:shadow-xl button4 bg-gradient-to-l from-[#033154] hover:bg-primarycolor to-secondarycolor"
+                    >
+                      Keep in touch
+                      <motion.span
+                        animate={{ x: [0, 4, 0] }}
+                        transition={{ repeat: Infinity, duration: 1.5 }}
+                      >
+                        <i className="fa-solid fa-arrow-right text-sm"></i>
+                      </motion.span>
+                    </button>
+                  </Link>
+                </motion.div>
               </ul>
             </div>
 
             {/* sidebar */}
 
-            <div
-              className="block h-menu2 md1:hidden overflow-hidden"
-              style={{ left: isSidebarVisible ? "0" : "-104%", zIndex: 1000 }}
-              ref={outsideClickRef}
-            >
-              <div
-                className="flex items-end justify-end pt-5 mx-3"
-              >
-                <i className="text-3xl text-black transition-all duration-200 ease-in-out cursor-pointer fa-solid fa-circle-xmark hover:text-red-600"
-                  onClick={handleSidebarToggle}
-                ></i>
-              </div>
+            <Sidebar />
 
-              {navLinks2.map((link) => (
-                <Link to={link.id} key={link.id} >
-                  <li
-                    key={link.id}
-                    className="text-[0.9rem] list-none hover:bg-gray-200 py-2 px-4 cursor-pointer"
-                    onClick={handleSidebarToggle} // Close sidebar on link click
-                  >
-                    <h2 className="text-black font-[500] hover:text-[#163653] transition-all duration-300 ease-in">
-                      {link.title}
-                    </h2>
-                  </li>
-                </Link>
-              ))}
-              <div className="relative top-[340px]">
-                <Link to="/contact-us">
-                  <button
-                    type="button"
-                    className="px-3 py-2 mt-2 ml-4 transition-all duration-200 ease-in-out rounded bg-primarycolor hover:bg-secondarycolor"
-                    onClick={handleSidebarToggle} // Close sidebar on button click
-                  >
-                    Keep in Touch
-                  </button>
-                </Link>
-              </div>
-
-            </div>
-
-            <div className="block cursor-pointer md1:hidden">
-              <div onClick={handleSidebarToggle} ref={menuIconRef}>
-                <button className="block cursor-pointer md1:hidden">
-                  <BiMenuAltRight
-                    size={40}
-                    className="text-white transition-all duration-200 ease-in-out hover:text-color2"
-                  />
-                </button>
-              </div>
-            </div>
           </nav>
         </div>
         <Hero title={title} title2={title2} />
@@ -258,65 +221,79 @@ const Header = () => {
 };
 
 const Hero = React.memo(({ title, title2 }) => {
-  // Function to handle scroll to "Contact Us" section
-  const scrollToContactUs = useCallback(() => {
-    const contactUsElement = document.getElementById("Contactus");
-    if (contactUsElement) {
-      contactUsElement.scrollIntoView({ behavior: "smooth" });
-
-      const currentPath = window.location.pathname;
-
-      if (
-        currentPath === "/mobile-app-development-service" ||
-        currentPath === "/web-development-service" ||
-        currentPath === "/ai-service" ||
-        currentPath === "/saas-product-service" ||
-        currentPath === "/blockchain-service" ||
-        currentPath === "/dev-ops-service"
-      ) {
-        window.history.pushState("", "", "/contact-us"); // Update URL
-      } else {
-        window.history.pushState("", "", "/contact-us/lets-talk"); // Update URL
-      }
-    }
-  }, []);
 
 
   return (
-    <section className="relative md9:h-[97vh] h-[90vh] md9:pt-[200px] md4:pt-[150px] pt-[190px] md5:pt-[190px] md5:pb-20 pb-10   md3:mx-6 mx-[0.3rem]">
-      <div className="flex flex-col items-center justify-center">
-        <div>
-          <h1 className="text-center md10:text-[60px] md10:leading-[90px] md3:text-5xl md3:leading-[70px] font-bold md4:text-4xl md4:leading-4[60px] md9:px-20 md5:text-[24px]  md5:leading-[55px] md6:text-[22px] text-[20px] md6:leading-[50px] leading-[45px]">
+    <motion.section
+      className="relative md9:h-[92vh] h-[100vh] md9:pt-[270px] md5:pt-[250px] md5:top-0 top-[70px] md5:pb-20 pb-10 md3:mx-6 mx-[0.3rem] z-[100]"
+      initial={{ opacity: 0 }} g
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.2, duration: 0.8 }}
+    >
+      <div className="flex flex-col items-center justify-center h-full">
+        {/* Title */}
+        <motion.div
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          <h1 className="text-center md10:text-[60px] md10:leading-[90px] md3:text-5xl md3:leading-[70px] font-bold md4:text-4xl md4:leading-[60px] md9:px-20 md5:text-[24px] md5:leading-[55px] md6:text-[22px] text-[20px] md6:leading-[50px] leading-[45px] px-4">
             {title}
           </h1>
-        </div>
+        </motion.div>
 
-        <div className="my-10 md5:my-14">
-          <p className="text-center md2:px-20 md2:text-2xl px-2 md4:text-xl text-[16px]  md4:leading-[35px] leading-[25px]">
-            {/* Are you searching for top-notch mobile and web development services
-            that ensure unparalleled usability? Look no further. We are
-            TechBers, a leading offshore software development company committed
-            to delivering excellence. */}
+        {/* Subtitle */}
+        <motion.div
+          className="my-10 md5:my-14"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+        >
+          <p className="text-center md2:px-20 md2:text-2xl px-3 md4:text-xl text-[16px] md4:leading-[35px] leading-[25px]">
             {title2}
           </p>
-        </div>
+        </motion.div>
 
-        <div className="absolute bottom-12">
+        {/* CTA Button */}
+        <motion.div
+          className="mt-10"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
           <button
-            type="button"
-            className="flex items-center gap-4 px-4 py-4 text-white transition-all duration-300 ease-in-out rounded hover:animate-move-left-down button4 bg-primarycolor"
-            onClick={scrollToContactUs}
+            onClick={() => {
+              // Update URL first
+              window.history.pushState({}, '', "/let's-talk");
+              // Then scroll to section
+              document.getElementById('Contactus').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }}
+             className="flex items-center gap-4 px-4 py-3 text-white transition-all duration-300 ease-in-out rounded-lg shadow-lg hover:shadow-xl button4 bg-gradient-to-r from-[#033154] hover:bg-primarycolor to-secondarycolor"
           >
             Let's Talk Now!
+            <motion.span
+              animate={{ x: [0, 5, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5 }}
+            >
+              <i className="fa-solid fa-arrow-right"></i>
+            </motion.span>
           </button>
-        </div>
+
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 });
 
+
 const Dropdown = ({ openDropdown, setOpenDropdown }) => {
   const dropdownRef = useRef(null);
+  const buttonRef = useRef(null);
   const isOpen = openDropdown === "services";
 
   const handleToggle = () => {
@@ -326,10 +303,13 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
   // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        if (isOpen) {
-          setOpenDropdown(null);
-        }
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target)
+      ) {
+        setOpenDropdown(null);
       }
     };
 
@@ -339,143 +319,263 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
     };
   }, [isOpen, setOpenDropdown]);
 
+  // Icon animation and rotation
   useEffect(() => {
     const icon = document.getElementById("serviceicon");
-    icon.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
-    icon.style.transition = "all 300ms ease-in-out";
+    if (icon) {
+      // Rotate animation
+      icon.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+      icon.style.transition = "transform 500ms cubic-bezier(0.68, -0.6, 0.32, 1.6)";
+      
+      // Add/remove 3D float animation
+      if (isOpen) {
+        icon.classList.add("animate-3d-float");
+      } else {
+        icon.classList.remove("animate-3d-float");
+      }
+    }
+  }, [isOpen]);
+
+  // Prevent scrolling when dropdown is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
   }, [isOpen]);
 
   return (
-    <section ref={dropdownRef}>
+    <div className="relative">
+
+      {/* 3D Animation styles */}
+      <style jsx global>{`
+        @keyframes float-3d {
+          0%, 100% {
+            transform: translate3d(0, 0, 0) rotateX(0) rotateY(0);
+            text-shadow: 0 0 0 rgba(255,255,255,0);
+          }
+          25% {
+            transform: translate3d(2px, -3px, 5px) rotateX(5deg) rotateY(5deg);
+            text-shadow: 2px -3px 5px rgba(255,255,255,0.3);
+          }
+          50% {
+            transform: translate3d(-2px, 3px, 8px) rotateX(-5deg) rotateY(-5deg);
+            text-shadow: -2px 3px 8px rgba(255,255,255,0.4);
+          }
+          75% {
+            transform: translate3d(1px, -2px, 5px) rotateX(3deg) rotateY(3deg);
+            text-shadow: 1px -2px 5px rgba(255,255,255,0.3);
+          }
+        }
+        .animate-3d-float {
+          animation: float-3d 2.5s ease-in-out infinite;
+          transform-style: preserve-3d;
+        }
+
+        @keyframes dropdown-entrance {
+          0% {
+            opacity: 0;
+            transform: perspective(1000px) rotateX(-15deg) translateY(-20px) scale(0.95);
+          }
+          100% {
+            opacity: 1;
+            transform: perspective(1000px) rotateX(0) translateY(0) scale(1);
+          }
+        }
+
+        .animate-3d-dropdown {
+          animation: dropdown-entrance 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+          transform-origin: top center;
+        }
+
+        .dropdown-3d-container {
+          transform-style: preserve-3d;
+          perspective: 1000px;
+        }
+
+        .dropdown-3d-content {
+          transform: translateZ(20px);
+          backface-visibility: hidden;
+        }
+
+        .hover-3d:hover {
+          transform: translateZ(10px);
+          transition: transform 300ms ease-out;
+        }
+      `}</style>
+
+      {/* 3D Blur backdrop with parallax effect */}
+      {isOpen && (
+        <div className="fixed inset-0 bg-gradient-to-br from-black/70 to-purple-900/50 backdrop-blur-xl z-[998] transform-gpu" />
+      )}
+
+      {/* 3D Animated button */}
       <div
-        className="text-mains text-white flex items-center gap-2 cursor-pointer text-[16px]"
+        ref={buttonRef}
+        className="text-mains text-white flex items-center gap-2 cursor-pointer text-[16px] relative z-[1000] hover-3d"
         onClick={handleToggle}
         id="servicebutton"
       >
-        <h2>Services</h2>
-        <i className="fa-solid fa-angle-up" id="serviceicon"></i>
+        <h2 className="font-medium">Services</h2>
+        <i
+          className="fa-solid fa-angle-up text-lg transform-gpu"
+          id="serviceicon"
+          style={{ 
+            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+            transformStyle: "preserve-3d"
+          }}
+        />
       </div>
 
-      <div className={`dropdown-content ${isOpen ? "open" : ""}`}>
-        {isOpen && (
-          <div
-            className="left-0 right-0 max-w-full px-8 py-10 overflow-y-auto md1:absolute top-28 md1:mx-10 gap-y-8 gap-x-8 rounded-xl bg-primarycolor md10:overflow-y-hidden"
-            role="menu"
-            aria-orientation="vertical"
-            aria-labelledby="menu-button"
-            tabIndex="-1"
-          >
-            <div className="flex flex-wrap items-center justify-between overflow-y-auto gap-y-10 gap-x-20">
-              {/* Custom Website Development */}
-              <div>
-                <ul>
-                  <div className="flex items-center gap-2">
-                    <i className="text-xl text-white fa-solid fa-globe"></i>
-                    <h2 className="text-lg leading-9 text-white text-lines4">Custom Website Development</h2>
-                  </div>
-                  <div className="flex gap-3 mt-3 flex-col font-[500]">
-                    {webdata.map((webd) => (
-                      <li
-                        key={webd.id}
-                        className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
-                      >
-                        <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                        <Link to={webd.link}>{webd.webtitle}</Link>
-                      </li>
-                    ))}
-                  </div>
-                </ul>
-              </div>
+      {/* 3D Dropdown content */}
+      {isOpen && (
+        <div
+          ref={dropdownRef}
+          className="fixed left-0 right-0 top-[13%] mx-[3rem] mt-3  max-w-full bg-gradient-to-br from-white/95 to-gray-50/95 backdrop-blur-2xl rounded-2xl shadow-2xl z-[1000] p-8 animate-3d-dropdown dropdown-3d-container"
+          style={{ 
+            // top: "calc(100% + 15px)",
+            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255,255,255,0.1)",
+            border: "1px solid rgba(255,255,255,0.2)"
+          }}
+        >
+          {/* 3D Animated Background Layer */}
+          <div className="absolute inset-0 overflow-hidden rounded-2xl bg-gradient-to-br from-blue-100/20 to-purple-100/20 transform-gpu">
+            <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==')]"></div>
+          </div>
 
-              {/* Digital Marketing */}
-              <div className="mt-8 md1:mt-0">
-                <ul>
-                  <div className="flex items-center gap-2">
-                    <i className="text-xl text-white fa-brands fa-digital-ocean"></i>
-                    <h2 className="text-lg leading-9 text-white text-lines4">Digital Marketing</h2>
-                  </div>
-                  <div className="flex gap-3 mt-3 flex-col font-[500]">
-                    {Digital.map((Digit) => (
-                      <li
-                        key={Digit.id}
-                        className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
-                      >
-                        <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                        <Link to={Digit.link}>{Digit.webtitle}</Link>
-                      </li>
-                    ))}
-                  </div>
-                </ul>
-              </div>
+          {/* Main 3D Content */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 dropdown-3d-content">
+            <ServiceSection3D 
+              icon="fa-solid fa-globe"
+              title="Web Development"
+              services={webdata}
+              colorFrom="from-blue-500"
+              colorTo="to-purple-600"
+              onClose={() => setOpenDropdown(null)}
+            />
 
-              {/* Graphics Designing */}
-              <div className="mt-8 md1:mt-0">
-                <ul>
-                  <div className="flex items-center gap-2">
-                    <i className="text-xl text-white fa-solid fa-chart-simple"></i>
-                    <h2 className="text-lg leading-9 text-white text-lines4">Graphic Designing</h2>
-                  </div>
-                  <div className="flex gap-3 mt-3 flex-col font-[500]">
-                    {Graphics.map((graphic) => (
-                      <li
-                        key={graphic.id}
-                        className="text-white flex items-center gap-4 hover:text-[#395a7b] transition-all duration-300 ease-in-out text-[15px]"
-                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
-                      >
-                        <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                        <Link to={graphic.link}>{graphic.webtitle}</Link>
-                      </li>
-                    ))}
-                  </div>
-                </ul>
-              </div>
+            <ServiceSection3D 
+              icon="fa-brands fa-digital-ocean"
+              title="Digital Marketing"
+              services={Digital}
+              colorFrom="from-purple-500"
+              colorTo="to-pink-600"
+              onClose={() => setOpenDropdown(null)}
+            />
 
-              {/* Video Animation */}
-              <div>
-                <ul>
-                  <div className="flex items-center gap-2">
-                    <i className="text-xl text-white fa-solid fa-chart-simple"></i>
-                    <h2 className="text-lg leading-9 text-white text-lines4">Video Animation Development</h2>
-                  </div>
-                  <div className="flex gap-3 mt-3 flex-col font-[500]">
-                    {Video_edit.map((webd) => (
-                      <li
-                        key={webd.id}
-                        className="text-white flex items-center gap-4 hover:text-gray-400 transition-all ease-in-out text-[15px]"
-                        onClick={() => setOpenDropdown(null)} // Close dropdown on click
-                      >
-                        <i className="fa-solid fa-circle-dot text-[10px]"></i>
-                        <Link to={webd.link}>{webd.webtitle}</Link>
-                      </li>
-                    ))}
-                  </div>
-                </ul>
-              </div>
+            <ServiceSection3D 
+              icon="fa-solid fa-chart-simple"
+              title="Graphic Design"
+              services={Graphics}
+              colorFrom="from-emerald-500"
+              colorTo="to-cyan-600"
+              onClose={() => setOpenDropdown(null)}
+            />
+
+            <ServiceSection3D 
+              icon="fa-solid fa-chart-simple"
+              title="Video Animation"
+              services={Video_edit}
+              colorFrom="from-amber-500"
+              colorTo="to-red-600"
+              onClose={() => setOpenDropdown(null)}
+            />
+          </div>
+
+          {/* 3D Client Showcase */}
+          <div className="relative z-10 flex flex-col md:flex-row justify-between items-center mt-16 dropdown-3d-content">
+            <div className="md:w-[600px]">
+              <h3 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent leading-tight">
+                Trusted by <span className="text-black/50">Industry Leaders</span> Worldwide
+              </h3>
             </div>
-
-            <div className="mdnd:justify-between mdnd:items-center mdnd:flex mt-14">
-              <div className="mdnd:w-[600px] ">
-                <h3 className="text-4xl mdnd:text-start text-center font-bold leading-[60px]">
-                  Our{" "}
-                  <span className="text-lines4">Acclaimed Industry</span>{" "}
-                  Milestones
-                </h3>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2 mt-10 mdnd:justify-start md10:gap-6 mdnd:mt-0">
-                <img src="top_company_3.png" className="h-32" alt="" />
-                <img src="top_company_3.png" className="h-32" alt="" />
-                <img src="top_company_3.png" className="h-32" alt="" />
-                {/* <img src="top_company_3.png" className="h-32" alt="" /> */}
-              </div>
+            <div className="flex flex-wrap justify-center gap-6 mt-8 md:mt-0">
+              {[1, 2, 3].map((i) => (
+                <div 
+                  key={`client-${i}`}
+                  className="bg-white/10 backdrop-blur-sm rounded-xl p-4 hover-3d"
+                  style={{
+                    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
+                    border: "1px solid rgba(255,255,255,0.1)"
+                  }}
+                >
+                  <img src="top_company_3.png" className="h-20 w-auto" alt={`Client ${i}`} />
+                </div>
+              ))}
             </div>
           </div>
-        )}
-      </div>
-    </section>
+        </div>
+      )}
+    </div>
   );
 };
+
+// Premium 3D Service Section Component
+const ServiceSection3D = ({ icon, title, services, colorFrom, colorTo, onClose }) => {
+  return (
+    <div 
+      className="group hover-3d bg-white/5 backdrop-blur-sm rounded-xl p-6 transition-all duration-300 hover:bg-white/10"
+      style={{
+        boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
+        border: "1px solid rgba(255,255,255,0.1)",
+        transformStyle: "preserve-3d"
+      }}
+    >
+      <div className="flex items-center gap-3 mb-5">
+        <div className="p-3 rounded-lg bg-gradient-to-br from-white/10 to-white/20 shadow-inner">
+          <i className={`${icon} text-xl bg-gradient-to-r ${colorFrom} ${colorTo} bg-clip-text text-transparent`}></i>
+        </div>
+        <h2 className={`text-lg font-bold bg-gradient-to-r ${colorFrom} ${colorTo} bg-clip-text text-transparent`}>
+          {title}
+        </h2>
+      </div>
+      <ul className="space-y-3">
+        {services.map((service) => (
+          <li
+            key={service.id}
+            className="flex items-center gap-3 text-black/50 hover:text-balck transition-all duration-200 pl-2 py-1 rounded-lg hover:bg-white/5"
+            onClick={onClose}
+          >
+            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 to-purple-500"></div>
+            <Link 
+              to={service.link} 
+              className="text-sm font-medium"
+            >
+              {service.webtitle}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+
+// Animation styles
+const DropdownStyles = () => (
+  <style jsx global>{`
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.3s ease-out forwards;
+    }
+    .transform-style-preserve-3d {
+      transform-style: preserve-3d;
+    }
+  `}</style>
+);
 
 
 

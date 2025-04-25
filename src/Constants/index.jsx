@@ -114,40 +114,35 @@ export const Digital = [
 export const Video_edit = [
   {
     id: 1,
-    webtitle: "Branding and Logo Design",
+    webtitle: "Video Editing & Post-Production",
     link: "/services",
   },
-
   {
     id: 2,
-    webtitle: "Game Design Graphics",
+    webtitle: "Motion Graphics & Animation",
     link: "/services",
   },
-
   {
     id: 3,
-    webtitle: "Print Design",
+    webtitle: "Color Correction & Grading",
     link: "/services",
   },
-
   {
     id: 4,
-    webtitle: "Web Design",
+    webtitle: "Visual Effects (VFX)",
     link: "/services",
   },
-
   {
     id: 5,
-    webtitle: "UI/UX Design",
+    webtitle: "Corporate Video Production",
     link: "/services",
   },
   {
     id: 6,
-    webtitle: "Advertising Design:",
+    webtitle: "Social Media Video Content",
     link: "/services",
   },
 ];
-
 export const Graphics = [
   {
     id: 1,
@@ -180,7 +175,7 @@ export const Graphics = [
   },
   {
     id: 6,
-    webtitle: "Advertising Design:",
+    webtitle: "Advertising Design",
     link: "/services",
   },
 ];
@@ -197,7 +192,7 @@ export const coreservice = [
     link: "/web-development-service",
     icon: "led-icon.png",
     descrip: "Full Spectrum Web Development with Cross browser Compatibiity",
-    // <i class="fa-solid fa-volleyball"></i>
+    // <i className="fa-solid fa-volleyball"></i>
   },
   {
     title: "AI Based Solutions",
@@ -205,21 +200,21 @@ export const coreservice = [
     descrip: "End-to-End AI Solutions with Seamless Integration",
     link: "/ai-service",
     icon: "ai-icon.png",
-    // <i class="fa-solid fa-money-bill-wheat"></i>
+    // <i className="fa-solid fa-money-bill-wheat"></i>
   },
   {
     title: "SAAS Products",
     descrip: "User-Friendly SaaS Applications for Instant Access",
     link: "/saas-product-service",
     icon: "saas-icon.png",
-    // <i class="fa-solid fa-business-time"></i>
+    // <i className="fa-solid fa-business-time"></i>
   },
   {
     title: "Blockchain Soultions",
     descrip: "Streamlining Operations with Blockchain Integration",
     link: "/blockchain-service",
     icon: "blockchain-icon.png",
-    // <i class="fa-solid fa-earth-americas"></i>
+    // <i className="fa-solid fa-earth-americas"></i>
   },
 
   {
@@ -227,7 +222,7 @@ export const coreservice = [
     descrip: "Optimizing Performance with DevOps Solutions",
     link: "/dev-ops-service",
     icon: "dev-ops-icon2.png",
-    // <i class="fa-solid fa-laptop-file"></i>
+    // <i className="fa-solid fa-laptop-file"></i>
   },
 ];
 
@@ -244,7 +239,7 @@ export const coreservice2 = [
     link: "/web-development-service",
     icon: "led-icon.png",
     descrip: "Develop powerful, seamless, and intuitive iOS applications tailored to Apple’s ecosystem, offering an excellent user experience.",
-    // <i class="fa-solid fa-volleyball"></i>
+    // <i className="fa-solid fa-volleyball"></i>
   },
   {
     title: "Android App Development",
@@ -252,21 +247,21 @@ export const coreservice2 = [
     descrip: "Build feature-rich, scalable Android applications designed to deliver exceptional performance and reliability on all Android devices.",
     link: "/ai-service",
     icon: "ai-icon.png",
-    // <i class="fa-solid fa-money-bill-wheat"></i>
+    // <i className="fa-solid fa-money-bill-wheat"></i>
   },
   {
     title: "DApp Development Services",
     descrip: "Specialized development for decentralized applications (DApps) with robust security and transparency, using blockchain technology for a user-centric approach.",
     link: "/saas-product-service",
     icon: "saas-icon.png",
-    // <i class="fa-solid fa-business-time"></i>
+    // <i className="fa-solid fa-business-time"></i>
   },
   {
     title: "Hybrid/Cross-Platform App Development",
     descrip: "Develop hybrid and cross-platform applications that provide a native-like experience across multiple platforms, maximizing reach and minimizing costs.",
     link: "/blockchain-service",
     icon: "blockchain-icon.png",
-    // <i class="fa-solid fa-earth-americas"></i>
+    // <i className="fa-solid fa-earth-americas"></i>
   },
 
   {
@@ -274,7 +269,7 @@ export const coreservice2 = [
     descrip: "Boost app visibility and download rates on the App Store and Google Play with expert optimization strategies tailored to improve discoverability and rankings.",
     link: "/dev-ops-service",
     icon: "dev-ops-icon2.png",
-    // <i class="fa-solid fa-laptop-file"></i>
+    // <i className="fa-solid fa-laptop-file"></i>
   },
 
 
@@ -283,7 +278,7 @@ export const coreservice2 = [
     descrip: "Develop robust, secure, and scalable enterprise apps designed to streamline business processes, improve efficiency, and empower organizational growth.",
     link: "/dev-ops-service",
     icon: "dev-ops-icon2.png",
-    // <i class="fa-solid fa-laptop-file"></i>
+    // <i className="fa-solid fa-laptop-file"></i>
   },
 ];
 
@@ -475,7 +470,7 @@ export const founderdata = [
   {
     id: 2,
     name: "Muhammad Ahsan farooq",
-    img: "./IMG_16762072181435966.jpg",
+    img: "./Ahsan_web.jpg",
     title: "Co-Founder & MD",
     logo1: "fa-solid fa-envelope",
     logo2: "fa-brands fa-linkedin text-color2",

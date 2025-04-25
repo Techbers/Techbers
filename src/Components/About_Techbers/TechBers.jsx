@@ -3,7 +3,7 @@ import { founderdata } from '../../Constants'
 
 const TechBers = () => {
   return (
-    <section className='md5:mx-4 mx-2'>
+    <section className='md5:mx-4 mx-2 md5:mt-[-750px] mt-[-870px]'>
 
       <div className='flex md1:flex-row flex-col md1:items-center justify-between mt-24 md1:px-5 px-2'>
         <div className='md1:max-w-[40%] md1:mb-0 mb-16'>
@@ -57,7 +57,7 @@ const Leadercofounders = () => {
               key={founders.id}
               >
                 <div className=''>
-                  <img src={founders.img} className='md8:h-[500px] object-right w-full' alt="" />
+                  <img src={founders.img} className='md8:h-[500px] object-cover w-[500px]' alt="" />
                 </div>
                 <div className='flex items-center justify-between mr-4'>
                   <div className=''>

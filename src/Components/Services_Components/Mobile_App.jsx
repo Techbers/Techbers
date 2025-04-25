@@ -5,52 +5,96 @@ import { Link } from 'react-router-dom';
 
 const Mobile_App = () => {
   return (
-    <section className='pb-20 mx-3 my-10 md5:mx-4 mxl:my-20'>
+    <>
+      <Prideframs />
+      <section className='mx-3 mxl:mx-4 my-40'>
+        <div className="flex items-start justify-center">
+          <h2 className="px-4 text-2xl font-semibold leading-normal text-center text-lines3 md9:text-4xl md5:text-3xl md4:px-20">
+            Comprehensive Mobile Development
+          </h2>
+        </div>
 
-      <div className="flex items-start justify-center">
-        <h2 className="px-4 text-2xl font-semibold leading-normal text-center text-lines3 md9:text-4xl md5:text-3xl md4:px-20">
-          Comprehensive Mobile Development
-        </h2>
-      </div>
+        <p className="mt-3 leading-6 md1:px-52 md3:px-44 md4:px-16 md5:px-10 px-1 text-center text-md md9:mt-10">
+          Accelerate app development and enhance security with Techbers! Leverage DevOps, microservices, and containerization for faster releases, seamless scalability, and a future-ready mobile experience.
+        </p>
 
-      <p className="mt-3 leading-6 text-center text-md md9:mt-10">
-        Accelerate your app development journey and elevate security standards with Techbers’ mobile app development expertise. We bring modern technologies like DevOps, microservices, and containerization into your development pipeline, empowering you to achieve faster releases, seamless scalability, and a secure, future-ready mobile experience.
-      </p>
-
-      <div className="grid items-start grid-cols-1 gap-3 mt-10 md10:grid-cols-3 md4:grid-cols-2 justify-items-center">
-        {coreservice2.map((serve, index) => (
-          <div
-            key={index}
-            className={`services-card bg-servicecolor z-100 group transition-all duration-300 ease-in-out h-[140px] px-4 py-4 text-black rounded-lg 
-                hover:bg-gradient-to-br hover:from-[#163653] hover:to-[#84848C40]
+        <div className="grid items-start grid-cols-1 gap-3 mt-10 md10:grid-cols-3 md4:grid-cols-2 justify-items-center">
+          {coreservice2.map((serve, index) => (
+            <div
+              key={index}
+              className={`services-card bg-servicecolor z-100 group transition-all duration-300 ease-in-out h-full px-4 py-4 text-black rounded-lg 
+                hover:bg-gradient-to-br mxl:hover:from-[#163653] mxl:hover:to-[#84848C40] group
                 group-hover:animate-move-up-down2
                 ${index === coreservice2.length - 1 && coreservice2.length % 3 === 1 ? 'md10:justify-self-center' : ''}`}
-          >
-            {/* Animation on hover */}
-            <div className="flex items-center gap-5 mb-2">
-              <h3 className="font-semibold transition-all ease-in-out md4:text-lg text-md duration-400 text-color2 group-hover:text-white">
-                {serve.title}
-              </h3>
+            >
+              {/* Animation on hover */}
+              <div className="flex items-center gap-5 mb-2">
+                <h3 className="font-semibold transition-all ease-in-out md4:text-lg group-hover:animate-move-up-down2 text-md duration-400 text-color2 group-hover:text-white mx1:group-hover:text-white">
+                  {serve.title}
+                </h3>
+              </div>
+              <p className="md4:text-[15px] md5:text-md text-sm mx3:py-2 text-gray-600 group-hover:animate-move-up-down mx1:group-hover:text-white group-hover:text-white  transition-all duration-400 leading-6 ease-in-out">
+                {serve.descrip}
+              </p>
             </div>
-            <p className="md4:text-[15px] md5:text-md text-sm py-2 text-gray-600 group-hover:text-white transition-all duration-400 leading-6 ease-in-out">
-              {serve.descrip}
-            </p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      <Technologies_ferm />
 
-      <Our_Mobile_work />
+        <Our_Mobile_work />
 
-      <Why_Choose_Mobile />
+        <Why_Choose_Mobile />
 
-    </section>
+      </section>
+    </>
+
   );
 };
 
 
-
+const Prideframs = () => {
+  return (
+    <section className="mx-2 mxl:mx-4 mt-[-700px] md5:mx-4">
+      <div></div>
+      <div className="flex items-start justify-center ">
+        <h2 className="md3:text-3xl md5:text-2xl text-xl font-bold text-center w-[800px] md3:leading-[50px] leading-[40px]">
+          Trusted by{" "}
+          <span className="text-[#033154] text-lines5">
+            600+ satisfied clients
+          </span>
+          , including leading Fortune companies
+        </h2>
+      </div>
+      <div className="grid items-center justify-center grid-cols-2 px-3 my-10 md5:gap-36 gap-x-36 gap-y-20 md5:flex md5:flex-wrap md5:px-0">
+        <img
+          src="top_company_3.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-28 mx1:hover:scale-110"
+          alt=""
+        />
+        <img
+          src="upwork.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110"
+          alt=""
+        />
+        <img
+          src="clutch-removebg-preview.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110"
+          alt=""
+        />
+        <img
+          src="appFutura-removebg-preview.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110 "
+          alt=""
+        />
+        <img
+          src="firms-removebg-preview.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110"
+          alt=""
+        />
+      </div>
+    </section>
+  );
+}
 
 
 const Our_Mobile_work = () => {
@@ -64,7 +108,7 @@ const Our_Mobile_work = () => {
 
       <div className="py-4 border border-color3 md2:my-24 my-14 rounded-xl">
         <div className="grid items-start gap-16 mx-2 md5:mx-4 md2:grid-cols-2">
-          <Link to="" >
+          <Link to="/cases" >
             <div className="bg-purple-300 py-4 rounded-xl max-w-full hover:transition-transform hover:scale-[1.02] duration-500 md2:mt-0 -mt-10">
               <img
                 src="./Sleep tracker_ Little prince.jpeg"
@@ -83,7 +127,7 @@ const Our_Mobile_work = () => {
               </Link>
               <div>
                 <h1 className="py-8 text-3xl">
-                  <span className="border-b-[2px] border-purple-400 hover:bg-purple-400 hover:text-white hover:px-2 transition-all duration-300 ease-in-out">
+                  <span className="border-b-[2px] border-purple-400  hover:text-white hover:px-2 pb-1 hover:bg-purple-400 hover:border-transparent">
                     <Link to="" >
                       NightPulse
                     </Link>
@@ -136,7 +180,7 @@ const Our_Mobile_work = () => {
               </p>
             </div>
           </div>
-          <Link to="" >
+          <Link to="/cases" >
             <div className="bg-gray-200 py-4 rounded-xl max-w-full hover:transition-transform hover:scale-[1.02] duration-500">
               <img
                 decoding="async"
@@ -153,7 +197,7 @@ const Our_Mobile_work = () => {
 
       <div className="py-4 my-6 border border-color3 md2:my-14 rounded-xl">
         <div className="grid items-center gap-16 mx-2 md5:mx-4 md2:grid-cols-2">
-          <Link to="" >
+          <Link to="/cases" >
 
             <div className="bg-gray-300 py-4 rounded-xl max-w-full hover:transition-transform hover:scale-[1.02] duration-500">
               <img
@@ -207,17 +251,13 @@ const Our_Mobile_work = () => {
           </button>
         </Link>
       </div>
-
-
-
-
     </section>
   )
 }
 
 
 const Why_Choose_Mobile = () => {
-  
+
   const steps = [
     {
       title: "Comprehensive Discovery & Planning",
@@ -289,7 +329,7 @@ const Why_Choose_Mobile = () => {
                 </div>
                 {/* Vertical Line */}
                 {index < steps.length - 1 && (
-                  <div className="w-1 h-20 bg-gray-300"></div>
+                  <div className="w-1 h-20 bg-gray-400 mt-2"></div>
                 )}
               </div>
 

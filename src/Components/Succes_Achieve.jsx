@@ -1,68 +1,150 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useAnimation, useInView } from 'framer-motion';
+import { FaStar, FaTrophy, FaMedal, FaAward } from 'react-icons/fa';
 
-const Succes_Achieve = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const starsRef = useRef(null);
+const SuccessAchieve = () => {
+  const controls = useAnimation();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
 
-  // Intersection Observer to trigger animation when the component enters or exits the viewport
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        setIsVisible(true); // Start animation when in view
-      } else {
-        setIsVisible(false); // Stop animation when out of view
-      }
-    }, { threshold: 0.5 });
-
-    if (starsRef.current) {
-      observer.observe(starsRef.current);
+    if (isInView) {
+      controls.start("visible");
     }
+  }, [isInView, controls]);
 
-    return () => {
-      if (starsRef.current) {
-        observer.unobserve(starsRef.current);
+  // Animation variants
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3
       }
-    };
-  }, []);
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 10,
+        duration: 0.8
+      }
+    }
+  };
+
+  const star = {
+    hidden: { scale: 0.5, opacity: 0 },
+    visible: (i) => ({
+      scale: [1, 1.2, 1],
+      opacity: 1,
+      transition: {
+        delay: i * 0.2,
+        duration: 0.8,
+        repeat: Infinity,
+        repeatDelay: 2
+      }
+    })
+  };
+
+  const stats = [
+    { value: "50+", label: "Projects Completed", icon: <FaTrophy className="text-yellow-500" /> },
+    { value: "43", label: "Client Reviews", icon: <FaMedal className="text-blue-500" /> },
+    { value: "4.76", label: "Average Rating", icon: <FaAward className="text-purple-500" /> },
+    { value: "100%", label: "Client Satisfaction", icon: <FaStar className="text-green-500" /> }
+  ];
 
   return (
-    <section className='px-2 py-10 mt-8 md3:my-20 mb-14 md1:px-5'>
-      <div className='items-center justify-between md1:flex'>
-        <div className="">
-          <h2 className='md1:text-4xl md9:text-3xl text-2xl md1:text-start text-center font-semibold md9:w-[600px] leadhight' style={{"lineHeight":"50px"}}>
-            Our Proud Moments and Accomplishments
-          </h2>
-          <p className='md1:w-[500px] text-base font-normal pt-6 md1:text-start text-center'>
-            Techbers stands out as a top software development company, earning high rankings and rave reviews.
-          </p>
-        </div>
+    <section className="relative py-20 overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+      {/* Decorative elements */}
+      <div className="absolute inset-0 overflow-hidden opacity-20">
+        {[...Array(8)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full bg-blue-100"
+            style={{
+              width: `${Math.random() * 300 + 100}px`,
+              height: `${Math.random() * 300 + 100}px`,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              filter: 'blur(60px)'
+            }}
+          />
+        ))}
+      </div>
 
-        <div className='flex flex-col justify-center py-16 mt-10 bg-gray-200 px-28 rounded-xl md1:mt-0'>
-          <div>
-            <h2 className={`text-sm text-center md15:text-lg`}>43 Reviews on Expatland</h2>
-          </div>
-          <div className='flex items-center justify-center gap-4 px-6 mt-5 md7:justify-between'>
-            <h2 className='inline-block px-4 py-2 text-xl text-white rounded-full bg-secondarycolor'>E</h2>
-            <h3 className='text-3xl'>4.76</h3>
-          </div>
+      <div className="relative z-10 md4:px-4 px-[0.530rem] mx-auto max-w-[90rem]">
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={controls}
+          variants={container}
+          className="flex flex-col items-center justify-between gap-12 lg:flex-row"
+        >
+          {/* Left content */}
+          <motion.div variants={item} className="max-w-2xl">
+            <h2 className="text-3xl font-bold leading-tight text-gray-900 md:text-5xl">
+              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Proud Moments</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-gray-600">
+              At Techbers, we've earned our reputation as a top-tier software development company through consistent excellence. 
+              Our achievements reflect our commitment to delivering exceptional solutions that drive real business results.
+            </p>
+          </motion.div>
 
-          <div className='flex items-center justify-center gap-3 mt-8' ref={starsRef}>
-            {[...Array(5)].map((_, index) => (
-              <i
-                key={index}
-                className={`fa-solid fa-star text-3xl transition ease-out ${isVisible ? 'animate-bounceWave text-yellow-400' : 'text-color1'
-                  }`}
-                style={{
-                  animationDelay: `${index * 0.5}s`, // Staggered animation delay
-                  animationFillMode: 'forwards', // Ensure the animation stays after it completes
-                }}
-              ></i>
-            ))}
-          </div>
-        </div>
+          {/* Right content - rating card */}
+          <motion.div 
+            variants={item}
+            className="w-full max-w-md p-8 bg-white rounded-xl shadow-lg"
+          >
+            <div className="text-center">
+              <h3 className="text-lg font-medium text-gray-700">Rated Excellent by Clients</h3>
+              
+              {/* Stars rating */}
+              <div className="flex justify-center mt-4">
+                {[...Array(5)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    custom={i}
+                    variants={star}
+                    className="mx-1 text-3xl text-yellow-400"
+                  >
+                    <FaStar />
+                  </motion.div>
+                ))}
+              </div>
+              
+              <div className="mt-4 text-4xl font-bold text-gray-900">4.76</div>
+              <p className="mt-2 text-gray-600">43 reviews on Expatland</p>
+            </div>
+
+            {/* Stats grid */}
+            <div className="grid grid-cols-2 gap-4 mt-8">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={index}
+                  variants={item}
+                  className="p-4 text-center bg-gray-50 rounded-lg"
+                >
+                  <div className="flex justify-center text-2xl">
+                    {stat.icon}
+                  </div>
+                  <div className="mt-2 text-2xl font-bold text-gray-900">{stat.value}</div>
+                  <div className="text-sm text-gray-600">{stat.label}</div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
 };
 
-export default Succes_Achieve;
+export default SuccessAchieve;

@@ -19,8 +19,43 @@ export default {
         move: "move 1s ease-in-out forwards",
         "move-up-down2": "move-up-down2 0.5s ease-in-out",
         "move-Up1": "move-Up1 0.8s ease-in-out forwards",
+        // 3D Extrusion Effect
+        '3d-extrude': 'text3d 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+        // Bounce effect for the number
+        'bounce': 'bounce 1s infinite',
       },
       keyframes: {
+
+         // 3D Text Extrusion Animation
+         text3d: {
+          '0%': {
+            transform: 'translateZ(0) rotateX(0)',
+            textShadow: 'none',
+          },
+          '100%': {
+            transform: 'translateZ(40px) rotateX(10deg)',
+            textShadow: `
+              1px 1px 0 #d1d1d1,
+              2px 2px 0 #c2c2c2,
+              3px 3px 0 #b3b3b3,
+              4px 4px 0 #a4a4a4,
+              5px 5px 0 #959595,
+              6px 6px 0 #868686,
+              7px 7px 0 #777777,
+              8px 8px 0 #686868,
+              9px 9px 0 #595959,
+              10px 10px 0 #4a4a4a,
+              15px 15px 20px rgba(0, 0, 0, 0.3)
+            `,
+          },
+        },
+        // Bounce Animation
+        bounce: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      
+
         move: {
           "0%": { opacity: "0" },
           "50%": { opacity: "1" },
@@ -101,6 +136,7 @@ export default {
             color: "#9ca3af", // Gray color when bounce completes (text-gray-400)
           },
         },
+       
         bounceWave2: {
           "0%, 50%": {
             transform: "translateY(0)",

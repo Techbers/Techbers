@@ -1,232 +1,191 @@
-import { whychoose } from "../Constants/Whychoose";
+import { motion } from 'framer-motion';
+import { FiCheckCircle } from 'react-icons/fi';
 
-const Why_us = () => {
+const WhyUs = () => {
+  // Animation variants
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 30 },
+    show: { 
+      opacity: 1, 
+      y: 0,
+      transition: { 
+        type: "spring",
+        stiffness: 100,
+        damping: 10,
+        duration: 0.8
+      }
+    }
+  };
+
+  const cardHover = {
+    rest: { 
+      y: 0,
+      boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
+    },
+    hover: { 
+      y: -8,
+      boxShadow: "0 15px 40px rgba(59, 130, 246, 0.15)",
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 10
+      }
+    }
+  };
+
+  const reasons = [
+    {
+      number: "01",
+      title: "Uncompromising Quality Standards",
+      description: "Our commitment to maintaining the highest quality standards in software development ensures exceptional results every time."
+    },
+    {
+      number: "02",
+      title: "Tailored Solutions for Your Needs",
+      description: "Custom software solutions designed specifically to meet your unique business requirements."
+    },
+    {
+      number: "03",
+      title: "User-Centric Design Philosophy",
+      description: "We create intuitive and engaging user experiences that drive adoption and satisfaction."
+    },
+    {
+      number: "04",
+      title: "Scalability and Flexibility",
+      description: "Solutions built to grow and adapt alongside your evolving business needs."
+    },
+    {
+      number: "05",
+      title: "Timely Delivery and Support",
+      description: "We deliver projects on schedule with comprehensive ongoing support and maintenance."
+    },
+    {
+      number: "06",
+      title: "Cost-Effective Solutions",
+      description: "Competitive pricing without compromising on quality or performance."
+    },
+    {
+      number: "07",
+      title: "Agile Development Methodology",
+      description: "Flexible approach enabling quick iterations and responsiveness to feedback."
+    },
+    {
+      number: "08",
+      title: "Collaborative Partnership Approach",
+      description: "Building long-term relationships through transparent communication."
+    },
+    {
+      number: "09",
+      title: "Industry-Specific Solutions",
+      description: "Deep expertise in delivering software tailored to your specific industry."
+    }
+  ];
+
   return (
-    <section className="px-8 py-10 mt-32 ss1:px-20 mx2:px-14 bg-servicecolortec">
-      <h4 className="text-sm text-center text-gray-400">SOME REASONS</h4>
-      <h4 className="py-3 text-3xl font-bold text-center">Why Choose Us?</h4>
-      <div className="grid grid-cols-1 mt-10 md14:grid-cols-2 md8:grid-cols-3 md10:gap-x-4 gap-x-20 gap-y-24">
+    <section className="relative py-24 mt-24 overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+      {/* Decorative floating elements */}
+      <div className="absolute inset-0 overflow-hidden opacity-20">
+        {[...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full bg-blue-100"
+            style={{
+              width: `${Math.random() * 300 + 100}px`,
+              height: `${Math.random() * 300 + 100}px`,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              filter: "blur(60px)"
+            }}
+            animate={{
+              y: [0, -40, 0],
+              transition: {
+                duration: Math.random() * 15 + 15,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }
+            }}
+          />
+        ))}
+      </div>
 
-        <div className="">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">01</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Uncompromising Quality Standards
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Explore our commitment to maintaining the highest quality standards in software development.
-            </p>
-          </div>
-        </div>
+      <div className="relative z-10 md4:px-4 px-[0.530rem] mx-auto max-w-[90rem]">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <h4 className="text-sm font-medium tracking-widest text-blue-600 uppercase">
+            Why We Stand Out
+          </h4>
+          <h2 className="mt-4 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">
+            Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Choose Us?</span>
+          </h2>
+          <p className="max-w-2xl mx-auto mt-6 text-lg text-gray-600">
+            Discover what makes our approach to software development truly exceptional
+          </p>
+        </motion.div>
 
-        <div className="">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">02</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Tailored Solutions for Your Needs
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Learn how our custom software solutions are designed to meet your specific business requirements.</p>
-          </div>
-        </div>
+        {/* Reasons grid */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4"
+        >
+          {reasons.map((reason, index) => (
+            <motion.div 
+              key={index}
+              variants={item}
+              whileHover="hover"
+              initial="rest"
+              animate="rest"
+              className="h-full"
+            >
+              <motion.div
+                variants={cardHover}
+                className="h-full p-4 bg-white rounded-xl border border-gray-100"
+                style={{
+                  boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
+                }}
+              >
+                <div className="flex items-start mb-6">
+                  <div className="flex items-center justify-center w-12 h-12 mr-4 rounded-full bg-blue-50">
+                    <span className="text-xm font-medium text-blue-600">{reason.number}</span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-900">{reason.title}</h3>
+                </div>
 
-        <div className="">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">03</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                User-Centric Design Philosophy
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Emphasize our focus on creating intuitive and engaging user experiences.
-            </p>
-          </div>
-        </div>
+                <p className="text-gray-600">{reason.description}</p>
 
-        <div className="">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">04</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Scalability and Flexibility
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Showcase how our software solutions are built to grow and adapt alongside your business.
-            </p>
-          </div>
-        </div>
-
-        <div className="">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">05</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Timely Delivery and Support
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Highlight our commitment to delivering projects on time with ongoing support and maintenance.</p>
-          </div>
-        </div>
-
-        <div className="hidden md14:block">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">06</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Cost-Effective Solutions
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Discuss how we offer competitive pricing while ensuring high-quality outcomes.
-            </p>
-          </div>
-        </div>
-
-        <div className="hidden md14:block">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">07</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Agile Development Methodology
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Explain how our agile approach allows for flexibility, quick iterations, and responsiveness to client feedback.
-            </p>
-          </div>
-        </div>
-
-        <div className="hidden md14:block">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">08</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Collaborative Partnership Approach
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Highlight our commitment to building long-term partnerships through open communication.
-            </p>
-          </div>
-        </div>
-
-        <div className="hidden md14:block">
-          <div className="flex items-start gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-color2">09</span>
-              <div className="w-[50px] h-[2px] bg-primarycolor"></div>
-            </div>
-            <div className="">
-              <h3 className="font-semibold md4:text-lg md9:text-xl text-md">
-                Industry-Specific Solutions
-              </h3>
-            </div>
-          </div>
-          <div>
-            <p className="pt-4 text-sm text-gray-600 md4:text-md">Showcase our expertise in delivering software tailored to specific industries, enhancing effectiveness.</p>
-          </div>
-        </div>
-        
+                <motion.div
+                  whileHover={{ x: 5 }}
+                  className="inline-flex items-center mt-6 text-sm font-medium text-blue-600"
+                >
+                  <FiCheckCircle className="mr-2" />
+                  <span>Learn more</span>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
 };
 
-export default Why_us;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-{/* <div>
-        <div className="flex justify-center items-center md5:mx-0 mx-2 md3:mt-[130px] mt-24">
-          <h2 className="px-4 py-3 mb-8 text-sm text-center text-white rounded bg-secondarycolor md15:text-base md15:py-2">
-            Customized Strategies and Results-Driven Solutions
-          </h2>
-        </div>
-        <h2 className="text-2xl font-semibold text-center md5:text-3xl">
-          Why Choose{" "}
-          <span className="border-b-[2px] border-color2 hover:bg-secondarycolor hover:text-white hover:px-2 transition-all duration-500 ease-in-out">
-            TechBers?
-          </span>
-        </h2>
-      </div>
-      <div className="grid gap-10 mx-2 my-10 md10:grid-cols-3 md3:grid-cols-2 md5:mx-4">
-        {whychoose.map((choose) => (
-          <div
-            className="bg-servicecolortec shadow-xl py-8 px-4 rounded-lg cursor-pointer group transition-all hover:scale-[1.02] duration-500 ease-in-out"
-            key={choose.title}
-          >
-            <div className="relative flex items-center justify-center">
-              <i
-                className={`${choose.image} transition-transform duration-500 ease-in-out group-hover:animate-moveAndSlide`}
-              ></i>
-            </div>
-            <h2 className="py-4 text-xl font-semibold text-center text-color2">
-              {choose.title}
-            </h2>
-            <p className="px-4 text-base font-thin text-center text-gray-500">
-              {choose.desc.slice(0, 200)}...
-            </p>
-          </div>
-        ))}
-      </div> */}
+export default WhyUs;

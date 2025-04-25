@@ -8,11 +8,14 @@ const OurValues = () => {
     threshold: 0.5      // Trigger when 50% of the element is in view
   });
   return (
-    <section ref={ref} className="mx-4 mt-20 md3:-mt-[350px]">
+    <section ref={ref} className="md4:mx-4 mx-[0.530rem] mt-20 md3:-mt-[350px]">
       <div className="">
-      <div className="flex items-start justify-center">
-          <h2 className="px-4 text-3xl font-semibold leading-normal text-center text-lines2 md9:text-4xl md4:px-20">
+        <div className="flex items-start justify-center">
+          {/* <h2 className="px-4 text-3xl font-semibold leading-normal text-center text-lines2 md9:text-4xl md4:px-20">
           Our Core Beliefs
+          </h2> */}
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">
+            Case <span className="text-black">Studies</span>
           </h2>
         </div>
 

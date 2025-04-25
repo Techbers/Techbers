@@ -46,4 +46,4 @@ export const defaultTitle2 =
   "Are you searching for top-notch mobile and web development services that ensure unparalleled usability? Look no further. We are TechBers, a leading offshore software development company committed to delivering excellence.";
 
 export const defaultTitle =
-  "Elevating Your Business with Custom Software and Web Solutions";
+  "Elevating Your Business with Custom Software and Web Solution";

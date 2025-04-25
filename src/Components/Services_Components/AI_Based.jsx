@@ -5,7 +5,7 @@ import { data_methood } from "../../Constants/Data_AI_Base";
 
 const AI_Based = () => {
   return (
-    <section className='mx-3 my-20 mxl:mx-4'>
+    <section className='mx-3 mxl:mx-4 mt-[-700px]'>
 
       <div className='flex md1:items-start md3:flex-row flex-col-reverse items-center md21:gap-x-20 gap-x-10 justify-between'>
         <div className="md3:max-w-[60%] max-w-full md3:pt-0 pt-4">

@@ -5,53 +5,98 @@ import { Link } from 'react-router-dom';
 
 const Web_develop = () => {
   return (
+    <>
+      <Prideframs />
 
-    <section className='pb-20 mx-3 my-10 md5:mx-4 mxl:my-20'>
+      <section className='pb-20 mx-3 my-10 md5:mx-4 mxl:my-20'>
 
-      <div className="flex items-start justify-center">
-        <h2 className="px-4 text-2xl font-semibold leading-normal text-center text-lines3 md9:text-4xl md5:text-3xl md4:px-20">
-          Comprehensive Website Development
-        </h2>
-      </div>
+        <div className="flex items-start justify-center">
+          <h2 className="px-4 text-2xl font-semibold leading-normal text-center text-lines3 md9:text-4xl md5:text-3xl md4:px-20">
+            Comprehensive Website Development
+          </h2>
+        </div>
 
-      <p className="mt-3 leading-6 text-center text-md md9:mt-10">
-        Accelerate your app development journey and elevate security standards with Techbers’ mobile app development expertise. We bring modern technologies like DevOps, microservices, and containerization into your development pipeline, empowering you to achieve faster releases, seamless scalability, and a secure, future-ready mobile experience.
-      </p>
+        <p className="mt-3 leading-6 text-center text-md md9:mt-10">
+          Accelerate your app development journey and elevate security standards with Techbers’ mobile app development expertise. We bring modern technologies like DevOps, microservices, and containerization into your development pipeline, empowering you to achieve faster releases, seamless scalability, and a secure, future-ready mobile experience.
+        </p>
 
-      <div className="grid items-start grid-cols-1 gap-3 mt-10 md10:grid-cols-3 md4:grid-cols-2 justify-items-center">
-        {coreservice3.map((serve, index) => (
-          <div
-            key={index}
-            className={`services-card bg-servicecolor z-100 group transition-all duration-300 ease-in-out h-[140px] px-4 py-4 text-black rounded-lg 
-                  hover:bg-gradient-to-br hover:from-[#163653] hover:to-[#84848C40]
-                  group-hover:animate-move-up-down2
-                  ${index === coreservice2.length - 1 && coreservice2.length % 3 === 1 ? 'md10:justify-self-center' : ''}`}
-          >
-            {/* Animation on hover */}
-            <div className="flex items-center gap-5 mb-2">
-              <h3 className="font-semibold transition-all ease-in-out md4:text-lg text-md duration-400 text-color2 group-hover:text-white">
-                {serve.title}
-              </h3>
+        <div className="grid items-start grid-cols-1 gap-3 mt-10 md10:grid-cols-3 md4:grid-cols-2 justify-items-center">
+          {coreservice3.map((serve, index) => (
+            <div
+              key={index}
+              className={`services-card bg-servicecolor z-100 group transition-all duration-300 ease-in-out  h-full px-4 py-4 text-black rounded-lg 
+            hover:bg-gradient-to-br mxl:hover:from-[#163653] mxl:hover:to-[#84848C40]
+            ${index === coreservice3.length - 1 && coreservice3.length % 3 === 1 ? 'md10:justify-self-center' : ''}`}
+            >
+              {/* Animation on hover */}
+              <div className="flex items-center gap-5 mb-2">
+                <h3 className="font-semibold transition-all ease-in-out md4:text-lg text-md duration-400 text-color2 mxl:group-hover:text-white">
+                  {serve.title}
+                </h3>
+              </div>
+              <p className="md4:text-[15px] md5:text-md text-sm mx3:py-2 text-gray-600 mxl:group-hover:text-white transition-all duration-400 leading-6 ease-in-out">
+                {serve.descrip}
+              </p>
             </div>
-            <p className="md4:text-[15px] md5:text-md text-sm py-2 text-gray-600 group-hover:text-white transition-all duration-400 leading-6 ease-in-out">
-              {serve.descrip}
-            </p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      <Technologies_ferm />
 
-      <Our_Web_work />
+        <Our_Web_work />
 
-      <Why_Choose_Mobile />
+        <Why_Choose_Mobile />
 
-    </section>
+      </section>
+    </>
+
+
   );
 };
 
 
-
+const Prideframs = () => {
+  return (
+    <section className="mx-2 mxl:mx-4 mt-[-700px] md5:mx-4">
+      <div></div>
+      <div className="flex items-start justify-center ">
+        <h2 className="md3:text-3xl md5:text-2xl text-xl font-bold text-center w-[800px] md3:leading-[50px] leading-[40px]">
+          Trusted by{" "}
+          <span className="text-[#033154] text-lines5">
+            600+ satisfied clients
+          </span>
+          , including leading Fortune companies
+        </h2>
+      </div>
+      <div className="grid items-center justify-center grid-cols-2 px-3 my-10 md5:gap-36 gap-x-36 gap-y-20 md5:flex md5:flex-wrap md5:px-0">
+        <img
+          src="top_company_3.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-28 mx1:hover:scale-110"
+          alt=""
+        />
+        <img
+          src="upwork.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110"
+          alt=""
+        />
+        <img
+          src="clutch-removebg-preview.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110"
+          alt=""
+        />
+        <img
+          src="appFutura-removebg-preview.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110 "
+          alt=""
+        />
+        <img
+          src="firms-removebg-preview.png"
+          className="transition-all duration-300 ease-in-out cursor-pointer md15:h-32 mx1:hover:scale-110"
+          alt=""
+        />
+      </div>
+    </section>
+  );
+}
 
 
 const Our_Web_work = () => {
@@ -241,7 +286,7 @@ const Why_Choose_Mobile = () => {
       title: "Quality Assurance & Testing",
       description: "We thoroughly test your website for bugs, broken links, and performance issues to ensure everything functions flawlessly and provides a seamless experience for users.",
     },
-   
+
   ];
 
 
