@@ -225,8 +225,8 @@ const Hero = React.memo(({ title, title2 }) => {
 
   return (
     <motion.section
-      className="relative md9:h-[92vh] h-[100vh] md9:pt-[270px] md5:pt-[250px] md5:top-0 top-[70px] md5:pb-20 pb-10 md3:mx-6 mx-[0.3rem] z-[100]"
-      initial={{ opacity: 0 }} g
+      className="h-[100vh] md9:pt-[100px] md5:pt-[250px] md5:top-0 top-[70px] md5:pb-20 pb-10 md3:mx-6 mx-[0.3rem] z-[100]"
+      initial={{ opacity: 0 }} 
       animate={{ opacity: 1 }}
       transition={{ delay: 0.2, duration: 0.8 }}
     >
