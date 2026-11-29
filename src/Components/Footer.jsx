@@ -92,28 +92,28 @@ const Footer = () => {
 
                   <li className="flex items-center mb-4">
                     <a
-                      href="https://wa.me/923068641297"
+                      href="https://wa.me/923096778445"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center"
                     >
                       <i className="mr-3 text-white fa-solid fa-phone-volume"></i>
                       <p className="text-sm text-gray-400 hover:text-white transition-all duration-300 ease-in-out md17:text-[15px]">
-                        +92 (306) 8641297
+                        +923096778445
                       </p>
                     </a>
                   </li>
 
                   <li className="flex items-center gap-2 mb-4">
                     <a
-                      href="https://wa.me/923007953092"
+                      href="https://wa.me/923096778445"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center"
                     >
                       <i className="mr-3 text-white fa-solid fa-phone-volume"></i>
                       <p className="text-sm text-gray-400 hover:text-white transition-all duration-300 ease-in-out md17:text-[15px]">
-                        +92 (300) 7953092
+                        +923096778445
                       </p>
                     </a>
                   </li>
@@ -198,7 +198,7 @@ const Footer = () => {
               <div>
                 <h3 className="mb-6 text-[12px] font-semibold flex flex-row gap-x-3 items-center text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white">
                   <i className="fa-regular fa-circle-dot"></i>
-                  <span className="text-mains2_pro">Who We're</span>
+                  <span className="text-mains2_pro">Who We&apos;re</span>
                 </h3>
                 <ul>
                   {[

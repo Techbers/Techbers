@@ -33,3 +33,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </ErrorBoundary>
   </React.StrictMode>
 );
+
+requestAnimationFrame(() => {
+  const loader = document.getElementById("initial-loader");
+  if (!loader) return;
+  loader.classList.add("is-ready");
+  window.setTimeout(() => loader.remove(), 120);
+});

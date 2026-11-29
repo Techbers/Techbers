@@ -519,10 +519,10 @@ import React, {
                             Have a Question ?
                           </h2>
                           <a
-                            href="mailto:Abdulrehmanimranali7@gmail.com"
+                            href="mailto:Abdulrehmantechbers@gmail.com"
                             className="text-base text-blue-600"
                           >
-                            Abdulrehmanimranali7@gmail.com
+                            Abdulrehmantechbers@gmail.com
                           </a>
                         </span>
                         <span>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-labelledby="title">
+  <title id="title">Techbers</title>
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#74B9D1"/>
+      <stop offset="1" stop-color="#155EEF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="68" height="68" rx="16" fill="#0B2134" stroke="#74B9D1" stroke-opacity=".28"/>
+  <path d="M16 20h40v9H41v25h-10V29H16z" fill="url(#g)"/>
+  <path d="M42 20h14v9H42z" fill="#B9E3EF"/>
+  <path d="M31 38h11v7H31z" fill="#74B9D1"/>
+  <path d="M31 49h11v5H31z" fill="#155EEF"/>
+</svg>
