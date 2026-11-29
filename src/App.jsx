@@ -106,24 +106,24 @@ const App = () => {
         <Contect_us key="contact" />
       ]
     },
-    {
-      path: "/about-techber",
-      components: [
-        <TechBers key="techbers" />,
-        <Succes_Achieve key="success" />,
-        <Clients key="clients" />,
-        <Contect_us key="contact" />
-      ]
-    },
+    // {
+    //   path: "/about-techber",
+    //   components: [
+    //     <TechBers key="techbers" />,
+    //     <Succes_Achieve key="success" />,
+    //     <Clients key="clients" />,
+    //     <Contect_us key="contact" />
+    //   ]
+    // },
     {
       path: "/contact-us",
       components: [
         <Get_in_touch key="get-in-touch" />,
         // <OurValues key="our-values" />,
-        <Our_work key="our-work" />,
+        // <Our_work key="our-work" />,
         // <Services key="services" />,
-        <Clients key="clients" />,
-        <Contect_us key="contact" />
+        // <Clients key="clients" />,
+        // <Contect_us key="contact" />
       ]
     },
   ], []);

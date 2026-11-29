@@ -67,7 +67,7 @@ const GetInTouchLight = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-rose-50 to-amber-50 overflow-hidden md5:mt-[-650px] mt-[-760px]">
+    <div className="relative min-h-screen overflow-hidden md5:mt-[-800px] mt-[-760px]">
       {/* Floating decorative elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
@@ -152,10 +152,10 @@ const GetInTouchLight = () => {
           >
             <div className="absolute inset-0 rounded-3xl bg-white/80 shadow-xl transform -rotate-1"></div>
             <div className="relative p-8 rounded-3xl bg-white/90 backdrop-blur-sm border border-amber-100 shadow-lg">
-              <h2 className="text-4xl font-bold text-amber-900 mb-2">
+              <h2 className="text-4xl font-bold text-black mb-2">
                 Let's Connect
               </h2>
-              <p className="text-amber-700 mb-8">
+              <p className="text-black mb-8">
                 Share your vision and we'll make it reality
               </p>
 
@@ -183,7 +183,7 @@ const GetInTouchLight = () => {
                         value={formData[field.name]}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 text-amber-900 placeholder-amber-400 bg-white/50 border-b border-amber-300 focus:border-amber-500 focus:outline-none transition-all duration-300"
+                        className="w-full px-4 py-3 text-black placeholder-black bg-white/50 border-b border-black focus:border-black focus:outline-none transition-all duration-300"
                         placeholder={field.placeholder}
                       />
                       <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-500 transition-all duration-300 group-focus-within:w-full"></div>
@@ -202,23 +202,23 @@ const GetInTouchLight = () => {
                       value={formData.service}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 text-amber-900 bg-white/50 border-b border-amber-300 appearance-none focus:outline-none focus:border-amber-500 transition-all duration-300 cursor-pointer"
+                      className="w-full px-4 py-3 text-black bg-white/50 border-b border-black appearance-none focus:outline-none focus:border-black transition-all duration-300 cursor-pointer"
                     >
-                      <option value="" disabled className="text-amber-400">
+                      <option value="" disabled className="text-black">
                         Select a Service
                       </option>
                       {services.map((service) => (
                         <option
                           key={service}
                           value={service}
-                          className="text-amber-900"
+                          className="text-black"
                         >
                           {service}
                         </option>
                       ))}
                     </select>
                     <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                      <FiChevronDown className="w-5 h-5 text-amber-500" />
+                      <FiChevronDown className="w-5 h-5 text-black" />
                     </div>
                   </motion.div>
 
@@ -235,10 +235,10 @@ const GetInTouchLight = () => {
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 text-amber-900 placeholder-amber-400 bg-white/50 border-b border-amber-300 focus:border-amber-500 focus:outline-none transition-all duration-300"
+                      className="w-full px-4 py-3 text-black placeholder-black bg-white/50 border-b border-black focus:border-black focus:outline-none transition-all duration-300"
                       placeholder="Tell us about your project..."
                     ></textarea>
-                    <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-500 transition-all duration-300 group-focus-within:w-full"></div>
+                    <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-focus-within:w-full"></div>
                   </motion.div>
                 </div>
 
@@ -254,7 +254,7 @@ const GetInTouchLight = () => {
                     boxShadow: "0 10px 25px -5px rgba(245, 158, 11, 0.3)"
                   }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full px-6 py-4 font-medium text-white bg-gradient-to-r from-amber-500 to-amber-600 rounded-xl shadow-md transition-all duration-300"
+                  className="w-full px-6 py-4 font-medium text-white  bg-gradient-to-r from-blue-500 to-purple-600 hover:bg-primarycolor to-secondarycolor rounded-xl shadow-md transition-all duration-300"
                 >
                   {formState.submitting ? "Sending..." : "Send Message"}
                   <FiSend className="inline ml-2" />
@@ -271,18 +271,18 @@ const GetInTouchLight = () => {
             className="relative"
           >
             <div className="absolute inset-0 rounded-3xl bg-white/80 shadow-xl transform rotate-1"></div>
-            <div className="relative p-8 h-full rounded-3xl bg-white/90 backdrop-blur-sm border border-amber-100 shadow-lg flex flex-col justify-center">
-              <h2 className="text-4xl font-bold text-amber-900 mb-6">
+            <div className="relative p-8 h-full rounded-3xl bg-white/90 backdrop-blur-sm shadow-lg flex flex-col justify-center">
+              <h2 className="text-4xl font-bold text-black mb-6">
                 Our Creative Process
               </h2>
 
               {/* Visual Elements */}
-              <div className="relative mb-8 h-48 rounded-xl bg-gradient-to-br from-amber-100 to-rose-100 flex items-center justify-center">
+              <div className="relative mb-8 h-48 rounded-xl bg-gradient-to-l from-blue-100 to-purple-300 flex items-center justify-center">
                 <div className="absolute inset-0 flex items-center justify-center">
                   {[1, 2, 3].map((i) => (
                     <motion.div
                       key={i}
-                      className="absolute rounded-full bg-amber-300/30"
+                      className="absolute rounded-full bg-blue-300/30 shadow-lg"
                       style={{
                         width: `${i * 80}px`,
                         height: `${i * 80}px`,
@@ -316,13 +316,13 @@ const GetInTouchLight = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.4 + index * 0.1 }}
-                    className="flex items-start space-x-3 text-amber-800"
+                    className="flex items-start space-x-3 text-black"
                   >
                     <motion.div
-                      className="flex items-center justify-center flex-shrink-0 mt-1 bg-amber-100 rounded-full w-6 h-6"
+                      className="flex items-center justify-center flex-shrink-0 mt-1 bg-purple-100 rounded-full w-6 h-6"
                       whileHover={{ scale: 1.2 }}
                     >
-                      <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                      <div className="w-2 h-2 bg-blue-300 rounded-full"></div>
                     </motion.div>
                     <p>{item}</p>
                   </motion.li>
@@ -339,11 +339,11 @@ const GetInTouchLight = () => {
           transition={{ delay: 0.4 }}
           className="relative mt-24 rounded-3xl overflow-hidden"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-amber-100/50 to-rose-100/50 z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-300/30 to-purple-600/50 z-10"></div>
 
           <div className="relative z-20 p-12 text-center">
             <motion.h2
-              className="text-4xl font-bold text-amber-900 mb-6"
+              className="text-4xl font-bold mb-6"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
@@ -352,7 +352,7 @@ const GetInTouchLight = () => {
             </motion.h2>
 
             <motion.p
-              className="max-w-2xl mx-auto text-amber-800 mb-8"
+              className="max-w-2xl mx-auto mb-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
@@ -383,8 +383,8 @@ const GetInTouchLight = () => {
                   className="p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-amber-100 shadow-sm cursor-pointer"
                 >
                   <div className="text-3xl mb-2">{item.icon}</div>
-                  <h3 className="font-bold text-amber-800">{item.title}</h3>
-                  <p className="text-sm text-amber-600">{item.desc}</p>
+                  <h3 className="font-bold">{item.title}</h3>
+                  <p className="text-sm">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -399,11 +399,10 @@ const GetInTouchLight = () => {
               <motion.button
                 whileHover={{
                   scale: 1.05,
-                  background: "linear-gradient(45deg, #f59e0b, #f97316, #ec4899)",
-                  boxShadow: "0 10px 25px -5px rgba(245, 158, 11, 0.3)"
+                  boxShadow: "0 10px 25px -5px "
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-4 text-white font-medium rounded-full bg-gradient-to-r from-amber-500 to-amber-600 shadow-md"
+                className="px-8 py-4 text-white font-medium rounded-full bg-gradient-to-r from-blue-500 to-purple-600 shadow-md"
               >
                 Start Your Project Today
               </motion.button>

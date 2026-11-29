@@ -1,3 +1,80 @@
+import React from 'react'
+// import { founderdata } from '../../Constants'
+
+// const TechBers = () => {
+//   return (
+//     <section className='container mx-auto px-4 py-16'>
+
+//       <div className='flex flex-col-reverse md:flex-row items-center gap-12'>
+//         <div className='md:w-1/2'>
+//           <h2 className='text-3xl md:text-5xl font-semibold'>Hi! We are TechBers</h2>
+//           <p className='mt-4 text-lg text-gray-700'>We specialize in creating groundbreaking digital solutions of the highest caliber for clients around the globe.</p>
+//           <p className='mt-4 text-gray-600'>Since 2011, TechBers has been a prominent software development company, renowned for our exceptional team of skilled designers and developers. We have continuously delivered cutting-edge software services and solutions, solidifying our position as industry leaders.</p>
+//         </div>
+
+//         <div className='md:w-1/2 flex justify-center'>
+//           <img
+//             src='https://devhouse.co/wp-content/uploads/2023/03/dedicated-300x300.png'
+//             alt='Team illustration'
+//             className='w-full max-w-sm object-contain'
+//           />
+//         </div>
+//       </div>
+
+//       <div className='flex flex-col md:flex-row items-center gap-12 mt-16'>
+//         <div className='md:w-1/2'>
+//           <h2 className='text-3xl md:text-5xl font-semibold leading-normal'>Our Guiding Principles</h2>
+//           <p className='mt-5 text-gray-600'>TechBers is committed to leveraging advanced technology and a skilled team of designers and developers to solve complex technical challenges, driving substantial business growth for our clients. With a systematic approach and a focus on top-notch technologies, we provide cutting-edge solutions that serve as a roadmap for our satisfied clients.</p>
+//         </div>
+//         <div className='md:w-1/2 flex justify-center'>
+//           <img
+//             src='https://devhouse.co/wp-content/uploads/2023/03/Game-Development-Services-245x300.png'
+//             alt='Services illustration'
+//             className='w-full max-w-xs object-contain'
+//           />
+//         </div>
+//       </div>
+
+//       <LeaderCofounders />
+
+//     </section>
+//   )
+// }
+
+// const LeaderCofounders = () => {
+//   return (
+//     <section className='container mx-auto px-4 py-12'>
+//       <div className='text-center max-w-3xl mx-auto'>
+//         <h2 className='text-3xl md:text-5xl font-semibold'>Our core leadership squad</h2>
+//         <p className='text-base mt-5 leading-relaxed text-gray-600'>Our leadership team is the cornerstone of our organization, dedicated to ensuring clients receive effective solutions that solve their business challenges. With their guidance, we navigate complex projects to deliver seamless end products. They inspire creativity, foster collaboration, and drive innovation, empowering our team to excel. Committed to excellence, they uphold our values and champion our clients' success.</p>
+//       </div>
+
+//       <div className='mt-10 grid gap-8 sm:grid-cols-2 md:grid-cols-3'>
+//         {founderdata.map((founder) => (
+//           <article key={founder.id} className='bg-white border border-color3 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition'>
+//             <img src={founder.img} alt={`${founder.name} photo`} className='w-full h-56 object-cover' />
+//             <div className='p-4 flex items-center justify-between'>
+//               <div>
+//                 <h3 className='text-lg font-semibold'>{founder.name}</h3>
+//                 <p className='text-sm text-color2'>{founder.title}</p>
+//               </div>
+//               <div className='flex items-center space-x-3 text-xl'>
+//                 <a href={founder.mail} aria-label={`Email ${founder.name}`}>
+//                   <i className={founder.logo1}></i>
+//                 </a>
+//                 <a href={founder.linkdin} target='_blank' rel='noreferrer noopener' aria-label={`${founder.name} LinkedIn`}>
+//                   <i className={founder.logo2}></i>
+//                 </a>
+//               </div>
+//             </div>
+//           </article>
+//         ))}
+//       </div>
+//     </section>
+//   )
+// }
+
+// export default TechBers
 
 import { founderdata } from '../../Constants'
 

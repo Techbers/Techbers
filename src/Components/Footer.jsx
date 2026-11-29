@@ -140,7 +140,7 @@ const Footer = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className={`px-2 text-white bg-[#2466a0] hover:bg-primarycolor transition-all duration-300 ease-in-out rounded-r-md ${
+                      className={`px-2 text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:bg-primarycolor to-secondarycolor transition-all duration-300 ease-in-out rounded-r-md ${
                         loading ? "py-2.5" : "py-[10.5px] md5:py-[12.5px]"
                       }`}
                     >
@@ -168,8 +168,8 @@ const Footer = () => {
             {/* Services and Links Columns */}
             <div className="grid w-full grid-cols-2 gap-10 mt-10 md8:grid-cols-3 md8:ml-10 md8:min-w-[1000px] md8:mt-0">
               {/* Services */}
-              <div>
-                <h3 className="mb-6 text-[12px] font-semibold text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white">
+              <div className="">
+                <h3 className="mb-6 text-[12px] font-semibold text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white flex flex-row gap-x-3 items-center">
                   <i className="fa-regular fa-circle-dot"></i>
                   <span className="text-mains2_pro">Services</span>
                 </h3>
@@ -196,7 +196,7 @@ const Footer = () => {
 
               {/* Who We Are */}
               <div>
-                <h3 className="mb-6 text-[12px] font-semibold text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white">
+                <h3 className="mb-6 text-[12px] font-semibold flex flex-row gap-x-3 items-center text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white">
                   <i className="fa-regular fa-circle-dot"></i>
                   <span className="text-mains2_pro">Who We're</span>
                 </h3>
@@ -230,7 +230,7 @@ const Footer = () => {
 
               {/* Insights */}
               <div>
-                <h3 className="mb-6 text-[12px] font-semibold text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white">
+                <h3 className="mb-6 text-[12px] font-semibold flex flex-row gap-x-3 items-center text-gray-400 uppercase min-[353px]:text-[13px] md20:text-base dark:text-white">
                   <i className="fa-regular fa-circle-dot"></i>
                   <span className="text-mains2_pro">Insights</span>
                 </h3>
@@ -301,9 +301,9 @@ const Footer = () => {
         </div>
 
         {/* Bottom section */}
-        <div className="py-2 mt-10 bg-primarycolor">
+        <div className="py-2 mt-10 bg-[#0083fd81]">
           <div className="flex items-center justify-center px-2">
-            <span className="block text-sm font-thin leading-loose text-center text-white md12:text-start dark:text-gray-400">
+            <span className="block text-sm font-thin leading-loose text-center text-white opacity-90 md12:text-start dark:text-gray-400">
               © 2022-<span id="currentYear">2024</span>{" "}
               <Link to="/" className="text-mains2_pro">
                 TechBers

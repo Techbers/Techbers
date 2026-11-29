@@ -173,7 +173,7 @@ const Header = () => {
                 {navLinks.map((link) => (
                   <li
                     key={link.id}
-                    className="text-mains hover:text-[#e2e3ecd8] text-[16px] transition-all duration-300 ease-in-out"
+                    className={` ${isScrolled ? "font-semibold" : "font-normal"} text-mains hover:text-[#e2e3ecd8] text-[16px] transition-all duration-300 ease-in-out`}
                   >
                     <Link to={link.id}>{link.title}</Link>
                   </li>
@@ -193,7 +193,7 @@ const Header = () => {
                   <Link to="/contact-us">
                     <button
                       type="button"
-                     className="flex items-center gap-4 px-4 py-3 text-white transition-all duration-300 ease-in-out rounded-lg shadow-lg hover:shadow-xl button4 bg-gradient-to-l from-[#033154] hover:bg-primarycolor to-secondarycolor"
+                     className="flex items-center gap-4 px-4 py-3 text-white transition-all duration-300 ease-in-out rounded-lg shadow-lg hover:shadow-xl button4 bg-gradient-to-r from-blue-500 to-purple-600 hover:bg-primarycolor to-secondarycolor"
                     >
                       Keep in touch
                       <motion.span
@@ -273,7 +273,7 @@ const Hero = React.memo(({ title, title2 }) => {
                 block: 'start'
               });
             }}
-             className="flex items-center gap-4 px-4 py-3 text-white transition-all duration-300 ease-in-out rounded-lg shadow-lg hover:shadow-xl button4 bg-gradient-to-r from-[#033154] hover:bg-primarycolor to-secondarycolor"
+             className="flex items-center gap-4 px-4 py-3 text-white transition-all duration-300 ease-in-out rounded-lg shadow-lg hover:shadow-xl button4 bg-gradient-to-r from-blue-500 to-purple-600 hover:bg-primarycolor to-secondarycolor"
           >
             Let's Talk Now!
             <motion.span
@@ -410,7 +410,7 @@ const Dropdown = ({ openDropdown, setOpenDropdown }) => {
 
       {/* 3D Blur backdrop with parallax effect */}
       {isOpen && (
-        <div className="fixed inset-0 bg-gradient-to-br from-black/70 to-purple-900/50 backdrop-blur-xl z-[998] transform-gpu" />
+        <div className="fixed inset-0 backdrop-blur-xl z-[998] transform-gpu" />
       )}
 
       {/* 3D Animated button */}

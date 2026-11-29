@@ -6,20 +6,12 @@ export const navLinks = [
     title: "Cases",
   },
   {
-    id: "/about-techber",
-    title: "About TechBers",
-  },
-  {
     id: "/blogs",
     title: "Blogs",
   },
 
 ];
 export const navLinks2 = [
-  {
-    id: "/about-techber",
-    title: "About TechBers",
-  },
   {
     id: "/cases",
     title: "Cases",

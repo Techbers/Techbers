@@ -491,7 +491,7 @@ body,
   z-index: 999;
   border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.42);
-  background: linear-gradient(to top, #0015295c, #001d3d);
+  background: linear-gradient(to top, #0083fd81, #bc01f571);
   transition: all 400ms ease-in;
 }
 
